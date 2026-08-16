@@ -1,0 +1,2200 @@
+<title>Ziyao (David) Xiao — Analyst Workpapers</title>
+<meta name="description" content="Financial and business analysis portfolio: FP&amp;A planning cycles, pricing and portfolio optimisation, credit risk, and operational routing — every figure produced by code that ran.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ziyao (David) Xiao">
+<link rel="canonical" href="https://xiaoziyao14.github.io/">
+
+<!-- Link previews: what a recruiter sees when this URL is pasted into
+     LinkedIn, Slack or an email client. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xiaoziyao14.github.io/">
+<meta property="og:title" content="Ziyao (David) Xiao — Analyst Workpapers">
+<meta property="og:description" content="Six end-to-end financial and business analyses: FP&amp;A planning cycles, pricing and portfolio optimisation, credit risk, service routing and risk prioritisation.">
+<meta name="twitter:card" content="summary">
+
+<!-- Inline favicon so the browser tab is never blank and no extra file is
+     fetched. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230B6394'/%3E%3Ctext x='50' y='70' font-size='58' font-family='Georgia,serif' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+
+<style>
+/* ============================================================
+   TOKENS
+   Light is the base. Dark is designed, not inverted.
+   Data colours validated for CVD separation:
+     light  #0B6394 / #A83A2E   deutan-protan dE 15.8
+     dark   #3A8FC4 / #D4705F   deutan-protan dE 14.8
+   ============================================================ */
+:root {
+  --ground:      #F5F6F7;
+  --surface:     #FFFFFF;
+  --surface-2:   #EDEFF1;
+  --rule:        #DCE1E5;
+  --rule-strong: #B9C2CA;
+  --ink:         #171B20;
+  --ink-2:       #3D4650;
+  --muted:       #5E6772;
+  --faint:       #8B949E;
+
+  --accent:      #0B6394;
+  --accent-soft: #E4EDF4;
+  --adverse:     #A83A2E;
+  --adverse-soft:#F6E7E4;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans:  ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono:  ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-xs:   0.6875rem;
+  --fs-sm:   0.8125rem;
+  --fs-base: 1.0625rem;
+  --fs-lg:   1.1875rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  2rem;
+  --fs-3xl:  2.75rem;
+
+  --measure: 66ch;
+  --page:    68rem;
+  --shadow:  0 1px 2px rgba(23,27,32,.05), 0 8px 24px -12px rgba(23,27,32,.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:      #101317;
+    --surface:     #171B20;
+    --surface-2:   #1E242B;
+    --rule:        #2A313A;
+    --rule-strong: #3E4854;
+    --ink:         #E3E8ED;
+    --ink-2:       #BAC3CC;
+    --muted:       #8F99A5;
+    --faint:       #6C7681;
+
+    --accent:      #3A8FC4;
+    --accent-soft: #16293A;
+    --adverse:     #D4705F;
+    --adverse-soft:#33201C;
+    --shadow:      0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  --ground:      #101317;
+  --surface:     #171B20;
+  --surface-2:   #1E242B;
+  --rule:        #2A313A;
+  --rule-strong: #3E4854;
+  --ink:         #E3E8ED;
+  --ink-2:       #BAC3CC;
+  --muted:       #8F99A5;
+  --faint:       #6C7681;
+
+  --accent:      #3A8FC4;
+  --accent-soft: #16293A;
+  --adverse:     #D4705F;
+  --adverse-soft:#33201C;
+  --shadow:      0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+p { margin: 0; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.eyebrow {
+  font-family: var(--mono); font-size: var(--fs-xs);
+  letter-spacing: .13em; text-transform: uppercase;
+  color: var(--muted); font-weight: 500;
+}
+.pos { color: var(--accent); }
+.neg { color: var(--adverse); }
+
+/* ============================================================
+   PAGE FRAME — a ledger rule runs the height of the page
+   ============================================================ */
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 1.5rem; }
+.measure { max-width: var(--measure); }
+
+.stack   { display: flex; flex-direction: column; gap: 1.1rem; }
+.stack-s { display: flex; flex-direction: column; gap: .55rem; }
+.stack-l { display: flex; flex-direction: column; gap: 2.25rem; }
+
+/* ============================================================
+   MASTHEAD
+   ============================================================ */
+.masthead {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+.masthead-in {
+  max-width: var(--page); margin: 0 auto; padding: .85rem 1.5rem;
+  display: flex; align-items: baseline; gap: 1.5rem;
+}
+.wordmark {
+  font-family: var(--serif); font-size: 1.0625rem; font-weight: 600;
+  color: var(--ink); text-decoration: none; letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.wordmark:hover { color: var(--accent); }
+.masthead nav { margin-left: auto; display: flex; align-items: baseline; gap: 1.35rem; }
+.masthead nav a {
+  font-family: var(--sans); font-size: var(--fs-sm); color: var(--muted);
+  text-decoration: none; padding-bottom: 2px; border-bottom: 1.5px solid transparent;
+}
+.masthead nav a:hover { color: var(--ink); }
+.masthead nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+.theme-btn {
+  font-family: var(--sans); font-size: var(--fs-sm);
+  background: none; border: 1px solid var(--rule); border-radius: 999px;
+  color: var(--muted); cursor: pointer; padding: .2rem .7rem; line-height: 1.5;
+}
+.theme-btn:hover { color: var(--ink); border-color: var(--rule-strong); }
+
+/* ============================================================
+   HERO — the thesis is a variance table
+   ============================================================ */
+.hero { padding: 4.5rem 0 2.5rem; }
+.hero h1 {
+  font-size: clamp(2rem, 5.2vw, var(--fs-3xl));
+  letter-spacing: -.02em; margin-bottom: 1.1rem; max-width: 20ch;
+}
+.hero .lede { font-size: var(--fs-lg); color: var(--ink-2); max-width: 56ch; }
+.hero .who {
+  margin-top: 1.6rem; font-family: var(--sans); font-size: var(--fs-sm);
+  color: var(--muted); display: flex; flex-wrap: wrap; gap: .55rem 1rem; align-items: center;
+}
+.hero .who .sep { color: var(--rule-strong); }
+
+/* Variance table ------------------------------------------- */
+.variance {
+  margin: 3rem 0 0; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 3px; box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+.variance-head {
+  padding: .9rem 1.25rem; border-bottom: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: baseline;
+}
+.variance-head strong { font-family: var(--serif); font-size: var(--fs-base); font-weight: 600; }
+.variance table { width: 100%; border-collapse: collapse; min-width: 34rem; }
+.variance th, .variance td { padding: .6rem 1.25rem; text-align: right; }
+.variance th:first-child, .variance td:first-child { text-align: left; }
+.variance thead th {
+  font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  border-bottom: 1px solid var(--rule); padding-top: .9rem;
+}
+.variance tbody td { font-family: var(--mono); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.variance tbody td:first-child { font-family: var(--serif); font-size: var(--fs-base); color: var(--ink); }
+.variance tr.err td { border-bottom: 1px solid var(--rule); padding-top: 0; padding-bottom: .85rem; }
+.variance td.basis {
+  font-family: var(--sans); font-size: var(--fs-xs); color: var(--faint);
+  font-style: italic; letter-spacing: 0; text-transform: none;
+}
+.variance tr.err td:first-child {
+  font-family: var(--sans); font-size: var(--fs-xs); color: var(--faint);
+  text-transform: uppercase; letter-spacing: .09em;
+}
+.variance tr:last-child td { border-bottom: 0; }
+.variance td.actual { color: var(--ink); font-weight: 600; }
+.variance-foot {
+  padding: .8rem 1.25rem 1rem; border-top: 1px solid var(--rule);
+  font-size: var(--fs-sm); color: var(--muted); background: var(--surface-2);
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section { padding: 4rem 0; border-top: 1px solid var(--rule); }
+.section:first-of-type { border-top: 0; }
+.section-head { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 2rem; }
+.section-head h2 { font-size: var(--fs-2xl); letter-spacing: -.015em; }
+.section-head p { color: var(--muted); max-width: var(--measure); }
+
+/* ============================================================
+   LEDGER — projects as line items, not cards
+   ============================================================ */
+.ledger { border-top: 1px solid var(--rule-strong); }
+.entry {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: .5rem 2rem; align-items: start;
+  padding: 1.5rem .9rem; border-bottom: 1px solid var(--rule);
+  text-decoration: none; color: inherit;
+  transition: background-color .16s ease, padding-left .16s ease;
+}
+.entry:hover, .entry:focus-visible { background: var(--surface); padding-left: 1.4rem; }
+.entry-main { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.entry-title {
+  font-family: var(--serif); font-size: var(--fs-xl); font-weight: 600;
+  letter-spacing: -.015em; line-height: 1.25;
+}
+.entry:hover .entry-title { color: var(--accent); }
+.entry-desc { color: var(--muted); font-size: var(--fs-base); max-width: 52ch; }
+.entry-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
+.tag {
+  font-family: var(--sans); font-size: var(--fs-xs); color: var(--muted);
+  border: 1px solid var(--rule); border-radius: 2px; padding: .1rem .45rem; white-space: nowrap;
+}
+.entry-figure { text-align: right; display: flex; flex-direction: column; gap: .15rem; align-items: flex-end; }
+.entry-figure .fig {
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
+  font-size: 1.65rem; font-weight: 500; letter-spacing: -.02em; color: var(--ink);
+  line-height: 1.1; white-space: nowrap;
+}
+.entry:hover .entry-figure .fig { color: var(--accent); }
+.entry-figure .cap {
+  font-family: var(--sans); font-size: var(--fs-xs); color: var(--muted);
+  max-width: 19ch; line-height: 1.4;
+}
+@media (max-width: 40rem) {
+  .entry { grid-template-columns: 1fr; }
+  .entry-figure { align-items: flex-start; text-align: left; }
+  .entry-figure .cap { max-width: none; }
+}
+
+/* ============================================================
+   PRINCIPLES
+   ============================================================ */
+/* Education rows reuse the ledger look but are not links. */
+.entry.static { cursor: default; }
+.entry.static:hover { background: none; padding-left: .9rem; }
+.entry.static:hover .entry-title { color: inherit; }
+.entry .when {
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm); color: var(--ink-2); white-space: nowrap;
+}
+
+.skills { display: grid; gap: 0; margin: .75rem 0 0; border-top: 1px solid var(--rule); }
+.skills > div {
+  display: grid; grid-template-columns: 8rem 1fr; gap: .35rem 1.5rem;
+  padding: .8rem 0; border-bottom: 1px solid var(--rule);
+}
+.skills dt {
+  font-family: var(--sans); font-size: var(--fs-xs); letter-spacing: .09em;
+  text-transform: uppercase; color: var(--muted); padding-top: .18rem;
+}
+.skills dd { margin: 0; color: var(--ink-2); font-size: var(--fs-base); }
+@media (max-width: 40rem) { .skills > div { grid-template-columns: 1fr; } }
+
+.principles { display: grid; gap: 0; border-top: 1px solid var(--rule-strong); }
+.principle {
+  display: grid; grid-template-columns: 14rem 1fr; gap: .5rem 2.5rem;
+  padding: 1.5rem .9rem; border-bottom: 1px solid var(--rule);
+}
+.principle h3 { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -.01em; }
+.principle p { color: var(--muted); max-width: 58ch; }
+.principle p + p { margin-top: .6rem; }
+@media (max-width: 46rem) { .principle { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   PROJECT PAGES
+   ============================================================ */
+.crumb {
+  font-family: var(--sans); font-size: var(--fs-sm); color: var(--muted);
+  text-decoration: none; display: inline-flex; gap: .4rem; align-items: center;
+}
+.crumb:hover { color: var(--ink); }
+
+.proj-head { padding: 3rem 0 2.25rem; border-bottom: 1px solid var(--rule); }
+.proj-head h1 {
+  font-size: clamp(1.75rem, 4.4vw, var(--fs-3xl));
+  letter-spacing: -.02em; margin: 1.1rem 0 .9rem; max-width: 22ch;
+}
+.proj-head .lede { font-size: var(--fs-lg); color: var(--ink-2); max-width: 58ch; }
+
+/* Fixed column counts so the item count always fills whole rows —
+   auto-fit leaves an orphan cell showing the container's rule colour. */
+.factsheet {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+  margin-top: 2.25rem; border-radius: 3px; overflow: hidden;
+}
+.factsheet.contact { grid-template-columns: repeat(3, 1fr); margin-top: .5rem; }
+@media (max-width: 52rem) {
+  .factsheet { grid-template-columns: repeat(2, 1fr); }
+  .factsheet.contact { grid-template-columns: 1fr; }
+}
+@media (max-width: 32rem) { .factsheet, .factsheet.contact { grid-template-columns: 1fr; } }
+.fact { background: var(--surface); padding: .9rem 1.1rem; display: flex; flex-direction: column; gap: .2rem; }
+.fact dt { font-family: var(--sans); font-size: var(--fs-xs); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.fact dd { margin: 0; font-family: var(--mono); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; color: var(--ink); }
+
+.block { padding: 3rem 0; border-bottom: 1px solid var(--rule); }
+.block:last-of-type { border-bottom: 0; }
+.block > .eyebrow { display: block; margin-bottom: .7rem; }
+.block h2 { font-size: var(--fs-2xl); letter-spacing: -.015em; margin-bottom: 1.25rem; max-width: 26ch; }
+.block h3 { font-size: var(--fs-lg); margin-bottom: .5rem; }
+.block p { color: var(--ink-2); max-width: var(--measure); }
+.block p + p, .block p + ul, .block ul + p { margin-top: 1rem; }
+.block ul { margin: 0; padding-left: 1.15rem; max-width: var(--measure); color: var(--ink-2); }
+.block li { margin-bottom: .55rem; }
+.block li::marker { color: var(--rule-strong); }
+
+.findings { display: flex; flex-direction: column; gap: 2rem; }
+.finding { display: flex; flex-direction: column; gap: .5rem; }
+.finding h3 { font-size: var(--fs-lg); letter-spacing: -.01em; }
+.finding p { color: var(--muted); }
+
+.pull {
+  border-left: 2px solid var(--accent); background: var(--accent-soft);
+  padding: 1rem 1.25rem; margin: 1.5rem 0; max-width: var(--measure); border-radius: 0 3px 3px 0;
+}
+.pull.caution { border-left-color: var(--adverse); background: var(--adverse-soft); }
+.pull .eyebrow { display: block; margin-bottom: .35rem; }
+.pull p { color: var(--ink-2); }
+
+.datatable { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); }
+.datatable table { width: 100%; border-collapse: collapse; min-width: 30rem; }
+.datatable th, .datatable td { padding: .55rem 1rem; text-align: right; border-bottom: 1px solid var(--rule); }
+.datatable th:first-child, .datatable td:first-child { text-align: left; }
+.datatable thead th {
+  font-family: var(--sans); font-size: var(--fs-xs); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); font-weight: 500; white-space: nowrap;
+}
+.datatable tbody td { font-family: var(--mono); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.datatable tbody td:first-child { font-family: var(--serif); font-size: var(--fs-base); color: var(--ink); }
+.datatable tbody tr:last-child td { border-bottom: 0; }
+.datatable tbody tr.hi td { background: var(--surface-2); color: var(--ink); font-weight: 600; }
+
+pre.cmd {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 3px;
+  padding: .9rem 1.1rem; overflow-x: auto; margin: 1.25rem 0 0;
+  font-family: var(--mono); font-size: var(--fs-sm); line-height: 1.75; color: var(--ink-2);
+}
+pre.cmd .c { color: var(--faint); }
+
+/* ============================================================
+   CHARTS
+   ============================================================ */
+figure.chart { margin: 2rem 0 0; max-width: 42rem; }
+figure.chart .chart-title { font-family: var(--serif); font-size: var(--fs-lg); font-weight: 600; margin-bottom: .2rem; }
+figure.chart .chart-sub { font-family: var(--sans); font-size: var(--fs-sm); color: var(--muted); margin-bottom: .9rem; }
+figure.chart .svg-hold { overflow-x: auto; }
+figure.chart svg { display: block; width: 100%; height: auto; min-width: 30rem; }
+figure.chart figcaption { font-size: var(--fs-sm); color: var(--muted); margin-top: .85rem; max-width: var(--measure); }
+
+.legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin-bottom: .9rem; }
+.legend span { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--sans); font-size: var(--fs-sm); color: var(--muted); }
+.legend i { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+
+.g-label { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
+.g-value { font-family: var(--mono); font-size: 12px; font-weight: 500; fill: var(--ink-2); }
+.g-value.em { fill: var(--ink); font-weight: 600; }
+.g-cat   { font-family: var(--serif); font-size: 13px; fill: var(--ink-2); }
+.g-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: .11em; fill: var(--faint); }
+.g-grid  { stroke: var(--rule); stroke-width: 1; }
+.g-axis  { stroke: var(--rule-strong); stroke-width: 1; }
+.g-mark  { transition: opacity .14s ease; }
+.chart:hover .g-mark { opacity: .68; }
+.chart .g-mark:hover, .chart .g-mark:focus-visible { opacity: 1; }
+
+.tip {
+  position: fixed; z-index: 90; pointer-events: none; opacity: 0;
+  transition: opacity .1s ease; transform: translate(-50%, -125%);
+  background: var(--ink); color: var(--ground);
+  font-family: var(--sans); font-size: var(--fs-sm); line-height: 1.45;
+  padding: .4rem .6rem; border-radius: 3px; max-width: 17rem; box-shadow: var(--shadow);
+}
+.tip[data-on="1"] { opacity: 1; }
+
+/* ============================================================
+   FOOTER + MISC
+   ============================================================ */
+.pagenav { display: flex; justify-content: space-between; gap: 1rem; padding: 2.5rem 0; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+.pagenav a { font-family: var(--sans); font-size: var(--fs-sm); text-decoration: none; display: flex; flex-direction: column; gap: .15rem; max-width: 20rem; }
+.pagenav a span:first-child { color: var(--muted); font-size: var(--fs-xs); letter-spacing: .09em; text-transform: uppercase; }
+.pagenav a span:last-child { color: var(--ink); font-family: var(--serif); font-size: var(--fs-base); }
+.pagenav a:hover span:last-child { color: var(--accent); }
+.pagenav a.next { text-align: right; margin-left: auto; }
+
+.site-foot { border-top: 1px solid var(--rule); padding: 2.5rem 0 3.5rem; color: var(--muted); font-size: var(--fs-sm); }
+.site-foot .row { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline; }
+.site-foot a { color: var(--muted); }
+.site-foot a:hover { color: var(--accent); }
+
+.tbd {
+  border-bottom: 1px dashed var(--adverse); color: var(--adverse);
+  cursor: help; font-style: italic;
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+.view { display: none; }
+.view.on { display: block; animation: rise .3s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="wordmark" href="#/">Ziyao&nbsp;(David)&nbsp;Xiao</a>
+    <nav>
+      <a href="#/" data-nav="/">Work</a>
+      <a href="#/#approach" data-nav="approach">Approach</a>
+      <a href="#/#background" data-nav="background">Background</a>
+      <a href="#/#contact" data-nav="contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ==========================================================
+     HOME
+     ========================================================== -->
+<section class="view on" id="v-home" data-title="Ziyao Xiao — Analyst Workpapers">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Financial Planning &amp; Analysis · Business Analysis</p>
+      <h1>I build the forecast, then score it against what actually happened.</h1>
+      <p class="lede">
+        Six end-to-end analyses of real financial and operational data — budgeting and
+        reforecasting, margin and pricing, credit loss, service routing and risk
+        prioritisation — including a six-week client engagement I led. Every figure on this
+        site was produced by code that ran against the source data, and every method was
+        chosen under an information cutoff enforced in code.
+      </p>
+      <p class="who">
+        <span>Ziyao (David) Xiao</span>
+        <span class="sep">/</span>
+        <span>M.S. Business Analytics, Cornell · MQM Finance, Duke</span>
+        <span class="sep">/</span>
+        <a href="mailto:xiaoziyao14@gmail.com">xiaoziyao14@gmail.com</a>
+      </p>
+
+      <div class="variance">
+        <div class="variance-head">
+          <strong>Zoom Communications FY2026, forecast against outcome</strong>
+          <span class="eyebrow">Built from SEC filings under an enforced information cutoff</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">$ thousands</th>
+              <th scope="col">Budget<br>Feb 2025</th>
+              <th scope="col">Reforecast<br>Aug 2025</th>
+              <th scope="col">Reported actual<br>Feb 2026</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Revenue</td>
+              <td>4,790,000</td>
+              <td>4,852,316</td>
+              <td class="actual">4,868,769</td>
+            </tr>
+            <tr class="err">
+              <td>Forecast error</td>
+              <td class="pos">+1.6%</td>
+              <td class="pos">+0.3%</td>
+              <td class="basis">measured against</td>
+            </tr>
+            <tr>
+              <td>Total operating expenses</td>
+              <td>2,618,357</td>
+              <td>2,591,000</td>
+              <td class="actual">2,626,100</td>
+            </tr>
+            <tr class="err">
+              <td>Forecast error</td>
+              <td class="pos">+0.3%</td>
+              <td class="pos">+1.4%</td>
+              <td class="basis">measured against</td>
+            </tr>
+            <tr>
+              <td>Operating income</td>
+              <td>1,010,554</td>
+              <td>1,150,378</td>
+              <td class="actual">1,123,633</td>
+            </tr>
+            <tr class="err">
+              <td>Forecast error</td>
+              <td>+11.2%</td>
+              <td class="pos">−2.3%</td>
+              <td class="basis">measured against</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="variance-foot">
+          Twelve months out, the budget landed revenue within 1.6% and total operating expenses
+          within 0.3%. Operating income is the residual of those two lines, so it carries both
+          errors at once. The mid-year reforecast closed it to 2.3%.
+          <a href="#/zoom">Read the analysis →</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="work">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <p>
+          Each project is a complete pipeline: data acquisition, method, findings, and a
+          stated recommendation with its scope. The client engagement leads;
+          the rest are ordered by how close they sit to a finance function.
+        </p>
+      </div>
+
+      <div class="ledger">
+
+        <a class="entry" href="#/meme">
+          <div class="entry-main">
+            <div class="entry-title">Predicting meme episodes five days out</div>
+            <div class="entry-desc">
+              A six-week client engagement, led as a five-person team: a live screener that
+              finds stocks trending on Google, scores 77 signals through a trained model, and
+              ranks them by the probability of a meme episode in the next five trading days.
+            </div>
+            <div class="entry-tags">
+              <span class="tag">Client engagement</span><span class="tag">Team lead</span>
+              <span class="tag">XGBoost / PyTorch</span><span class="tag">Deployed app</span>
+              <span class="tag">Duke Fuqua capstone</span>
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="fig">6–7×</div>
+            <div class="cap">Hit rate above the 2% base rate, on stocks the model never saw</div>
+          </div>
+        </a>
+
+        <a class="entry" href="#/zoom">
+          <div class="entry-main">
+            <div class="entry-title">Zoom FY2026 FP&amp;A planning cycle</div>
+            <div class="entry-desc">
+              A full budget → variance → reforecast → scoring cycle for a $4.9bn NASDAQ
+              company, rebuilt from SEC filings and twelve earnings releases with the
+              information cutoff enforced in code and scored against the reported result.
+            </div>
+            <div class="entry-tags">
+              <span class="tag">SEC XBRL</span><span class="tag">Budgeting</span>
+              <span class="tag">Variance analysis</span><span class="tag">Excel model</span>
+              <span class="tag">Python</span>
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="fig">+0.34%</div>
+            <div class="cap">Mid-year reforecast error on full-year revenue</div>
+          </div>
+        </a>
+
+        <a class="entry" href="#/pricing">
+          <div class="entry-main">
+            <div class="entry-title">Product portfolio &amp; pricing diagnostic</div>
+            <div class="entry-desc">
+              Where a $45.0M manufacturer's gross profit actually comes from, which SKUs
+              sell below cost, and how much working capital is trapped in stock that no
+              longer moves.
+            </div>
+            <div class="entry-tags">
+              <span class="tag">AdventureWorks</span><span class="tag">DuckDB / SQL</span>
+              <span class="tag">Margin bridge</span><span class="tag">Scenario modelling</span>
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="fig">$2.22M</div>
+            <div class="cap">Inventory capital released while holding 97% of revenue</div>
+          </div>
+        </a>
+
+        <a class="entry" href="#/credit">
+          <div class="entry-main">
+            <div class="entry-title">Consumer credit risk &amp; underwriting policy</div>
+            <div class="entry-desc">
+              A WOE/logistic scorecard on 2.26M LendingClub loans, monitored with PSI and CSI, then used to simulate underwriting cutoffs — tightening
+              to a 90% approval rate avoids $14.4M of losses on the held-out book.
+            </div>
+            <div class="entry-tags">
+              <span class="tag">2.26M loans</span><span class="tag">Scorecard / WOE</span>
+              <span class="tag">PSI &amp; CSI</span><span class="tag">Swap-set analysis</span>
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="fig">$14.4M</div>
+            <div class="cap">Losses avoided at a 90% approval cutoff, on $2.08bn held out</div>
+          </div>
+        </a>
+
+        <a class="entry" href="#/routing">
+          <div class="entry-main">
+            <div class="entry-title">Complaint routing &amp; operational capacity</div>
+            <div class="entry-desc">
+              8.18M consumer complaints re-framed from a product label into ten operational
+              handling queues, then a routing model sized against analyst capacity — with the
+              threshold chosen on observed accuracy, not on the score.
+            </div>
+            <div class="entry-tags">
+              <span class="tag">CFPB 8.18M rows</span><span class="tag">Process design</span>
+              <span class="tag">Capacity model</span><span class="tag">UAT</span>
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="fig">40.1%</div>
+            <div class="cap">Largest queue, down from an 87.8% product concentration</div>
+          </div>
+        </a>
+
+        <a class="entry" href="#/cyber">
+          <div class="entry-main">
+            <div class="entry-title">Vulnerability &amp; detection risk prioritisation</div>
+            <div class="entry-desc">
+              47,045 live CVEs joined to exploitation intelligence and a simulated estate,
+              reducing 7,610 open findings to 8 critical items — plus four intrusion models
+              scored at realistic attack prevalence to set a workable alert threshold.
+            </div>
+            <div class="entry-tags">
+              <span class="tag">NVD / KEV / EPSS</span><span class="tag">DuckDB</span>
+              <span class="tag">Threshold economics</span><span class="tag">161 tests</span>
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="fig">7,610&rarr;8</div>
+            <div class="cap">Open findings cut to a queue a team can clear<!--'--></div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="section-head">
+        <h2>How I work</h2>
+        <p>
+          Three rules that hold across every project here. They exist because each one
+          caught a mistake that would otherwise have shipped as a confident number.
+        </p>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <h3>The cutoff is enforced in code, not remembered</h3>
+          <div>
+            <p>
+              A forecast built with hindsight is not a forecast. Every planning module asserts,
+              at runtime, the last period it is allowed to see — the Zoom budget cannot read past
+              24 February 2025, the reforecast past 21 August 2025. The routing and credit models
+              split by time, never at random, so the test period is always later than the
+              training period.
+            </p>
+            <p>
+              This is also why the results are modest rather than spectacular. That is the point.
+            </p>
+          </div>
+        </div>
+
+        <div class="principle">
+          <h3>One metrics file, and every deliverable reads from it</h3>
+          <div>
+            <p>
+              No figure is typed into a slide, a README, or a dashboard by hand. Each pipeline
+              writes a single JSON of results, and the deck, the Excel model, the write-up and
+              the dashboard all read from it. Re-run the model and the documents move with it.
+            </p>
+            <p>
+              The Zoom pipeline runs 13 accounting identity checks before it will emit anything —
+              revenue less cost of revenue must tie to gross profit, quarters must sum to the
+              as-filed year. The routing pipeline validates that every metric a document
+              references still exists.
+            </p>
+          </div>
+        </div>
+
+        <div class="principle">
+          <h3>Observed, modelled, and estimated stay separate</h3>
+          <div>
+            <p>
+              A measured result, a model output, a scenario estimate and a recommendation are
+              four different kinds of claim, and blurring them is how an analysis becomes a
+              sales pitch. Scenario savings are labelled as scenario savings, never as realised
+              benefit.
+            </p>
+            <p>
+              When the routing threshold I selected on validation data came in below its own
+              accuracy floor on the final test period, I did not re-tune it — re-tuning would have
+              destroyed the only unbiased estimate available. I downgraded the recommendation
+              from automation to advisory decision support instead.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="background">
+      <div class="section-head">
+        <h2>Background</h2>
+        <p>
+          Two concurrent master's programmes — analytics at Cornell, finance at Duke — on top
+          of a statistics and financial economics undergraduate degree, and three analyst
+          internships across investment banking, brokerage client analytics, and buy-side
+          research.
+        </p>
+      </div>
+
+      <h3 class="eyebrow" style="margin-bottom:.75rem">Education</h3>
+      <div class="ledger" style="margin-bottom:2.5rem">
+        <div class="entry static">
+          <div class="entry-main">
+            <div class="entry-title">Cornell University</div>
+            <div class="entry-desc">
+              M.S. Business Analytics — Operations &amp; Supply Chain Analytics.
+              SC Johnson College of Business, Ithaca, NY.
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="when">May 2025 – May 2026</div>
+          </div>
+        </div>
+        <div class="entry static">
+          <div class="entry-main">
+            <div class="entry-title">Duke University</div>
+            <div class="entry-desc">
+              Master of Quantitative Management — Finance.
+              The Fuqua School of Business, Durham, NC.
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="when">July 2025 – May 2026</div>
+          </div>
+        </div>
+        <div class="entry static">
+          <div class="entry-main">
+            <div class="entry-title">University of Rochester</div>
+            <div class="entry-desc">
+              B.S. Statistics and B.A. Financial Economics. Rochester, NY.
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="when">Aug 2020 – Dec 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="eyebrow" style="margin-bottom:.75rem">Experience</h3>
+      <div class="principles">
+        <div class="principle">
+          <div>
+            <h3>CITIC Securities</h3>
+            <p style="color:var(--ink-2); margin-top:.2rem">Investment Banking Division — Analyst Intern</p>
+            <p class="num" style="font-size:var(--fs-sm); color:var(--muted); margin-top:.3rem">May – Aug 2023 · Guangzhou</p>
+          </div>
+          <div>
+            <p>
+              Supported deal teams across four IPO mandates and a clean-energy REIT transaction,
+              coordinating accountants, lawyers and internal stakeholders to keep execution on
+              schedule. Ran comparable-company analysis and industry research across consumer
+              goods, appliance manufacturing, laser technology and aerospace, and turned it into
+              client-facing material for senior bankers.
+            </p>
+            <p>
+              On one mandate I screened reported bank transaction records for completeness as
+              part of due diligence; on another I prepared pre-listing defence materials and
+              reformatted disclosure documents to firm standard.
+            </p>
+          </div>
+        </div>
+
+        <div class="principle">
+          <div>
+            <h3>CITIC Securities</h3>
+            <p style="color:var(--ink-2); margin-top:.2rem">Client Manager Team — Analyst Intern</p>
+            <p class="num" style="font-size:var(--fs-sm); color:var(--muted); margin-top:.3rem">Sep – Nov 2023 · Guangzhou</p>
+          </div>
+          <div>
+            <p>
+              Cleaned and analysed Excel-exported client data in Python for relationship
+              managers, contributing to roughly a 10% improvement in new-client response rates.
+              Traced inconsistent engagement back to its root causes by analysing visit outcomes
+              and retention patterns, then redesigned the outreach scripts and follow-up process
+              around what the data showed.
+            </p>
+          </div>
+        </div>
+
+        <div class="principle">
+          <div>
+            <h3>Hainan Xiangyuan Private Equity Fund</h3>
+            <p style="color:var(--ink-2); margin-top:.2rem">Analyst Intern</p>
+            <p class="num" style="font-size:var(--fs-sm); color:var(--muted); margin-top:.3rem">Jun – Sep 2024 · Rochester, NY</p>
+          </div>
+          <div>
+            <p>
+              Wrote four research reports on Kweichow Moutai and the baijiu sector, synthesising
+              policy developments, industry material and company data. The work was presented to
+              senior management and referenced in allocation decisions for a Moutai position that
+              subsequently returned about 13% over six months.
+            </p>
+            <p>
+              Built and revised a DCF and earnings-based valuation model through four rounds,
+              communicating each shift in assumptions and what it meant for the position.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+      </div>
+      <div class="measure stack">
+        <p>
+          I am looking for Financial Analyst and FP&amp;A roles, and I am equally interested
+          in Business Analyst work where the analysis has to survive contact with an
+          operating team.
+        </p>
+        <p>
+          Code, Excel models, decks and full findings documents for every project here are
+          available on request — email is the fastest route.
+        </p>
+        <dl class="skills">
+          <div><dt>Tools</dt><dd>Python · SQL · DuckDB · R · XGBoost · PyTorch · scikit-learn · Streamlit · Plotly · Tableau · PuLP/CBC · Excel (Solver, scenario analysis)</dd></div>
+          <div><dt>Methods</dt><dd>Budgeting &amp; forecasting · variance analysis · financial modelling · credit risk modelling · linear optimisation · process analysis (As-Is/To-Be) · requirements &amp; UAT · data pipeline design · data quality assurance</dd></div>
+          <div><dt>Certifications</dt><dd>CFA Level I Candidate · FINRA SIE</dd></div>
+          <div><dt>Languages</dt><dd>English (fluent) · Mandarin Chinese (native)</dd></div>
+        </dl>
+        <div class="factsheet contact">
+          <div class="fact"><dt>Email</dt><dd><a href="mailto:xiaoziyao14@gmail.com">xiaoziyao14@gmail.com</a></dd></div>
+          <div class="fact"><dt>LinkedIn</dt><dd data-cfg="linkedin"></dd></div>
+          <div class="fact"><dt>Location</dt><dd data-cfg="location"></dd></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROJECT — DUKE CAPSTONE / MEME STOCK
+     ========================================================== -->
+<section class="view" id="v-meme" data-title="Predicting Meme Episodes — Ziyao (David) Xiao">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="crumb" href="#/">← All work</a>
+      <p class="eyebrow" style="margin-top:1.5rem">Client engagement · predictive modelling</p>
+      <h1>Predicting meme episodes five days out</h1>
+      <p class="lede">
+        A live screener that discovers which stocks are trending on Google, scores each one on
+        77 signals, and ranks them by the probability of a meme episode in the next five
+        trading days. Built with a five-person team over six weeks for a Goldman Sachs
+        associate.
+      </p>
+      <dl class="factsheet">
+        <div class="fact"><dt>Engagement</dt><dd>6 weeks · Duke Fuqua MQM capstone</dd></div>
+        <div class="fact"><dt>My role</dt><dd>Team lead, 5 people · client contact</dd></div>
+        <div class="fact"><dt>Data</dt><dd>34,536 stock-days · 20 tickers · 2019–2026</dd></div>
+        <div class="fact"><dt>Features</dt><dd>77 per stock per day, 5 sources</dd></div>
+        <div class="fact"><dt>Labels</dt><dd>804 meme-episode days (2.33%)</dd></div>
+        <div class="fact"><dt>Deliverable</dt><dd>Deployed Streamlit screener</dd></div>
+      </dl>
+      <p style="margin-top:1rem; font-size:var(--fs-sm); color:var(--muted)">
+        Live at <a href="https://meme-screener.streamlit.app/" rel="noopener">meme-screener.streamlit.app</a>
+        — no installation, scores any US ticker on demand.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">The question</span>
+      <h2>The client's question could not be answered as asked</h2>
+      <p>
+        The engagement opened with a broad, poorly scoped brief about predicting meme stocks. In
+        the first week I reframed it into something a model can actually be scored against:
+        <em>given a stock's data today, will it experience a meme episode in the next five
+        trading days?</em> That reframing was the single highest-leverage thing I did on the
+        project, because without it there is no label, and without a label there is nothing to
+        validate.
+      </p>
+      <p>
+        A meme episode is defined as a forward five-day window in which three conditions fire
+        together — cumulative return above 10%, at least one day with a 25% move or intraday
+        range, and five-day realised volatility more than 1.5 standard deviations above the
+        stock's own recent history. All three, or it does not count.
+      </p>
+      <div class="pull">
+        <span class="eyebrow">Why a three-condition label</span>
+        <p>
+          Any one condition alone catches ordinary volatility. Requiring all three produced 804
+          labelled days across seven years — a 2.33% base rate — and the label independently
+          recovered the episodes you would want it to find: GME January 2021, AMC June 2021,
+          KOSS January 2021, FFAI May 2024. A definition that fails that check is not a
+          definition worth modelling.
+        </p>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Method</span>
+      <h2>Four layers, each required to beat the one before it</h2>
+      <ul>
+        <li><strong>Rule-based baseline.</strong> Google Trends above 2× the four-week average
+          <em>and</em> volume above 2× the 20-day average. This sets the floor every model must clear.</li>
+        <li><strong>Logistic regression.</strong> Fully interpretable — each coefficient states
+          how much a signal moves meme probability.</li>
+        <li><strong>XGBoost.</strong> Captures interactions: a search spike combined with a volume
+          spike is far more predictive than either alone.</li>
+        <li><strong>Temporal neural network.</strong> A 10-day lookback across all 77 features,
+          free to learn its own combinations.</li>
+      </ul>
+      <p>
+        Four of the twenty tickers were held out of training entirely, so the holdout set
+        measures the only thing a screener is actually for: performance on a stock the model
+        has never seen. A strict temporal embargo separates train from test so no feature can
+        read across the label window.
+      </p>
+      <p>
+        Reddit and Twitter — the strongest meme predictors in the literature — were not
+        available. The Reddit API closed in 2023 and X pricing put it out of reach, so Google
+        Trends and news density stand in as attention proxies. That constraint shapes the
+        result, and it is the first thing on the limitations slide rather than the last.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Result</span>
+      <h2>The simplest model generalised best, and that is what shipped</h2>
+
+      <figure class="chart">
+        <div class="chart-title">Model discrimination on seen versus unseen stocks</div>
+        <div class="chart-sub">AUC. 0.50 is a coin flip, so the axis starts there rather than at zero.</div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>Validation — stocks seen in training</span>
+          <span><i style="background:var(--adverse)"></i>Holdout — 4 stocks never seen</span>
+        </div>
+        <div class="svg-hold">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Model AUC on validation versus holdout. Logistic regression 0.754 validation, 0.611 holdout, losing 0.143. XGBoost 0.810 validation, 0.733 holdout, losing 0.077. Temporal neural network 0.794 validation, 0.589 holdout, losing 0.205.">
+            <g class="g-grid">
+              <line x1="70" y1="230" x2="620" y2="230"/><line x1="70" y1="176" x2="620" y2="176"/>
+              <line x1="70" y1="121" x2="620" y2="121"/><line x1="70" y1="67"  x2="620" y2="67"/>
+            </g>
+            <g class="g-label" text-anchor="end">
+              <text x="60" y="234">0.50</text><text x="60" y="180">0.60</text>
+              <text x="60" y="125">0.70</text><text x="60" y="71">0.80</text>
+            </g>
+            <line class="g-axis" x1="70" y1="230" x2="620" y2="230"/>
+
+            <path class="g-mark" d="M148 92 h34 a4 4 0 0 1 4 4 V230 H144 V96 a4 4 0 0 1 4 -4 Z" fill="var(--accent)" tabindex="0" data-tip="Logistic regression — validation AUC 0.754, precision 15.4%"/>
+            <text class="g-value" x="165" y="85" text-anchor="middle">0.754</text>
+            <path class="g-mark" d="M192 170 h34 a4 4 0 0 1 4 4 V230 H188 V174 a4 4 0 0 1 4 -4 Z" fill="var(--adverse)" tabindex="0" data-tip="Logistic regression — holdout AUC 0.611, precision 6.9%"/>
+            <text class="g-value" x="209" y="163" text-anchor="middle">0.611</text>
+
+            <path class="g-mark" d="M308 62 h34 a4 4 0 0 1 4 4 V230 H304 V66 a4 4 0 0 1 4 -4 Z" fill="var(--accent)" tabindex="0" data-tip="XGBoost — validation AUC 0.810, precision 21.5%"/>
+            <text class="g-value" x="325" y="55" text-anchor="middle">0.810</text>
+            <path class="g-mark" d="M352 104 h34 a4 4 0 0 1 4 4 V230 H348 V108 a4 4 0 0 1 4 -4 Z" fill="var(--adverse)" tabindex="0" data-tip="XGBoost — holdout AUC 0.733, precision 26.1%, 37 of 273 true positives caught"/>
+            <text class="g-value em" x="369" y="97" text-anchor="middle">0.733</text>
+
+            <path class="g-mark" d="M468 70 h34 a4 4 0 0 1 4 4 V230 H464 V74 a4 4 0 0 1 4 -4 Z" fill="var(--accent)" tabindex="0" data-tip="Temporal neural network — validation AUC 0.794, highest validation recall at 44%"/>
+            <text class="g-value" x="485" y="63" text-anchor="middle">0.794</text>
+            <path class="g-mark" d="M512 182 h34 a4 4 0 0 1 4 4 V230 H508 V186 a4 4 0 0 1 4 -4 Z" fill="var(--adverse)" tabindex="0" data-tip="Temporal neural network — holdout AUC 0.589, barely above a coin flip"/>
+            <text class="g-value" x="529" y="175" text-anchor="middle">0.589</text>
+
+            <g text-anchor="middle">
+              <text class="g-cat" x="187" y="252">Logistic regression</text>
+              <text class="g-value" x="187" y="272">−0.143</text>
+              <text class="g-cat" x="347" y="252">XGBoost</text>
+              <text class="g-value em" x="347" y="272" fill="var(--accent)">−0.077</text>
+              <text class="g-cat" x="507" y="252">Temporal neural net</text>
+              <text class="g-value em" x="507" y="272" fill="var(--adverse)">−0.205</text>
+              <text class="g-label" x="347" y="290">AUC lost when the stock is one the model has never seen</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          XGBoost holds up best on stocks it has never seen, losing only 0.077 of AUC against
+          0.143 and 0.205 for the alternatives. With 356 positive training examples, shallow
+          trees generalise where deep networks memorise the training tickers.
+        </figcaption>
+      </figure>
+
+      <div class="findings" style="margin-top:2.5rem">
+        <div class="finding">
+          <h3>Standalone XGBoost won on every measure that mattered for deployment</h3>
+          <p>
+            Best holdout precision at 26.1%, best holdout AUC at 0.733, most true positives caught
+            at 37 of 273, and it correctly ignores 98.3% of normal trading days. Ensembling was
+            the reflexive next step and we tested it rather than assuming it: averaging the
+            weaker network in cut true positives from 37 to as low as 13, so the simpler model
+            shipped.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>The precision ceiling is in the data, not in the algorithm</h3>
+          <p>
+            26% precision sounds like a weak model until you measure why. 7,010 normal trading
+            days carry near-identical features to real meme days — roughly 8.4 look-alike normal
+            days for every genuine one, which sets a hard ceiling no algorithm can beat with
+            these inputs. And 27.8% of meme days score zero out of four on the signal checklist:
+            they are genuinely invisible in public data.
+          </p>
+          <p>
+            So the honest positioning is an early-warning screener that hands a human a short
+            ranked list, not a predictor. One in four flagged stocks goes meme, against one in
+            fifty picked at random. The product ships with that ratio stated on its face.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>I owned the client relationship through two pivots</h3>
+          <p>
+            The project changed direction twice. My job was to translate each modelling decision
+            and each pivot into plain language that kept the client's confidence, and to run a
+            twice-weekly coordination cadence across four teammates' workstreams. The final
+            package included a tiered deployment framework and a costed roadmap for the data
+            investment that would lift precision above 30%.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Limits</span>
+      <h2>What I would flag before anyone relies on it</h2>
+      <ul>
+        <li>
+          A research tool, not financial advice. At 26% precision roughly three in four flagged
+          stocks will not experience a meme episode; every alert needs human review, and the
+          app says so on the page.
+        </li>
+        <li>
+          No real-time social data. Google Trends is weekly and lagged, which puts a seven-day
+          floor under the attention signal. This is the single highest-impact upgrade available.
+        </li>
+        <li>
+          Nine meme tickers in training is a small universe, and narrative-driven names such as
+          DJT are handled poorly — political signals are not quantifiable from these features.
+        </li>
+      </ul>
+    </div>
+
+    <div class="pagenav">
+      <a href="#/"><span>Back</span><span>All work</span></a>
+      <a class="next" href="#/zoom"><span>Next</span><span>Zoom FY2026 FP&amp;A planning cycle</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROJECT — ZOOM FP&A
+     ========================================================== -->
+<section class="view" id="v-zoom" data-title="Zoom FY2026 FP&amp;A — Ziyao Xiao">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="crumb" href="#/">← All work</a>
+      <p class="eyebrow" style="margin-top:1.5rem">Financial planning &amp; analysis</p>
+      <h1>Rebuilding a full FY2026 planning cycle for Zoom</h1>
+      <p class="lede">
+        Budget, variance, mid-year reforecast and final scoring for a $4.9bn public company —
+        built from public filings alone, with every stage blind to everything published after
+        its own cutoff date.
+      </p>
+      <dl class="factsheet">
+        <div class="fact"><dt>Subject</dt><dd>Zoom Communications (NASDAQ: ZM)</dd></div>
+        <div class="fact"><dt>Data</dt><dd>SEC XBRL + 12 earnings releases</dd></div>
+        <div class="fact"><dt>Period</dt><dd>FY2024 – FY2026 (FYE 31 Jan)</dd></div>
+        <div class="fact"><dt>Validation</dt><dd>13 / 13 identity checks pass</dd></div>
+        <div class="fact"><dt>Deliverables</dt><dd>11-tab Excel model, deck, dashboard</dd></div>
+        <div class="fact"><dt>Stack</dt><dd>Python, pandas, openpyxl</dd></div>
+      </dl>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">The question</span>
+      <h2>Would my plan have been any good?</h2>
+      <p>
+        Anyone can produce a forecast. The useful question is whether it would have held up,
+        and that is almost never tested — by the time the actuals arrive, the plan has been
+        quietly restated. So I fixed the rules first: build an FY2026 budget using only what a
+        analyst could have known on 24 February 2025, the day Zoom reported FY2025 Q4;
+        reforecast at mid-year using only what was known on 21 August 2025; then open the
+        FY2026 result and score both.
+      </p>
+      <p>
+        The information cutoff is not a convention I promised to follow. Each module asserts at
+        runtime that the last period visible to it is the one it is allowed to see, and the
+        validation suite confirms that no FY2026 result is reachable from the budget stage.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Method</span>
+      <h2>Seasonality was tested, not assumed</h2>
+      <p>
+        The standard move is to seasonalise every expense line off last year's quarterly
+        pattern. I only allowed it where the pattern actually repeated: a line is indexed by
+        quarter only if FY2024 and FY2025 agree within 10% of the annual ratio.
+      </p>
+      <ul>
+        <li><strong>Cost of revenue</strong> and <strong>R&amp;D</strong> passed, and were seasonalised.</li>
+        <li><strong>S&amp;M</strong> and <strong>G&amp;A</strong> failed — FY2024 restructuring and litigation
+          costs distort the shape — so they run on a flat run-rate instead.</li>
+        <li><strong>Free cash flow margin</strong> failed: quarterly FCF ranged from 20% to 31% of the
+          fiscal year, so a single year is not a template. TTM margin was used.</li>
+      </ul>
+      <p>
+        Segment revenue, operating KPIs and guidance have no XBRL tags, so those came out of
+        twelve 8-K Exhibit 99.1 releases. Q4 is never filed on its own — every Q4 figure is
+        derived as full year minus the nine-month year-to-date.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Result</span>
+      <h2>Revenue within 1.6%, operating costs within 0.3%</h2>
+
+      <figure class="chart">
+        <div class="chart-title">Forecast error against the reported FY2026 result</div>
+        <div class="chart-sub">Error = (actual &minus; forecast) &divide; forecast. Positive means the forecast was too low.</div>
+        <div class="legend">
+          <span><i style="background:var(--adverse)"></i>Annual budget &middot; Feb 2025, twelve months out</span>
+          <span><i style="background:var(--accent)"></i>Mid-year reforecast &middot; Aug 2025</span>
+        </div>
+        <div class="svg-hold">
+          <svg viewBox="0 0 640 268" role="img" aria-label="Forecast error. Revenue: budget plus 1.6 percent, reforecast plus 0.3 percent. Total operating expenses: budget plus 0.3 percent, reforecast plus 1.4 percent. Operating income: budget plus 11.2 percent, reforecast minus 2.3 percent.">
+            <g class="g-grid">
+              <line x1="90"  y1="30" x2="90"  y2="238"/><line x1="355" y1="30" x2="355" y2="238"/>
+              <line x1="487" y1="30" x2="487" y2="238"/><line x1="620" y1="30" x2="620" y2="238"/>
+            </g>
+            <line class="g-axis" x1="222.5" y1="26" x2="222.5" y2="242"/>
+
+            <text class="g-eyebrow" x="90" y="40">FY2026 REVENUE</text>
+            <path class="g-mark" d="M222.5 46 H272.8 Q276.8 46 276.8 50 V60 Q276.8 64 272.8 64 H222.5 Z" fill="var(--adverse)" tabindex="0" data-tip="Annual budget revenue $4,790.0M vs reported $4,868.8M &mdash; under by 1.64%"/>
+            <text class="g-value" x="285" y="59">+1.6%</text>
+            <rect class="g-mark" x="222.5" y="70" width="11.3" height="18" fill="var(--accent)" tabindex="0" data-tip="Reforecast revenue $4,852.3M vs reported $4,868.8M &mdash; under by 0.34%"/>
+            <text class="g-value em" x="242" y="83">+0.3%</text>
+
+            <text class="g-eyebrow" x="90" y="112">FY2026 TOTAL OPERATING EXPENSES</text>
+            <rect class="g-mark" x="222.5" y="118" width="9.9" height="18" fill="var(--adverse)" tabindex="0" data-tip="Annual budget operating expenses $2,618.4M vs reported $2,626.1M &mdash; under by 0.30%"/>
+            <text class="g-value em" x="241" y="131">+0.3%</text>
+            <path class="g-mark" d="M222.5 142 H263.2 Q267.2 142 267.2 146 V156 Q267.2 160 263.2 160 H222.5 Z" fill="var(--accent)" tabindex="0" data-tip="Reforecast operating expenses $2,591.0M vs reported $2,626.1M &mdash; under by 1.35%"/>
+            <text class="g-value" x="275" y="155">+1.4%</text>
+
+            <text class="g-eyebrow" x="90" y="184">FY2026 OPERATING INCOME</text>
+            <path class="g-mark" d="M222.5 190 H589.2 Q593.2 190 593.2 194 V204 Q593.2 208 589.2 208 H222.5 Z" fill="var(--adverse)" tabindex="0" data-tip="Annual budget operating income $1,010.6M vs reported $1,123.6M &mdash; under by 11.19%"/>
+            <text class="g-value" x="585" y="203" text-anchor="end" fill="var(--surface)">+11.2%</text>
+            <path class="g-mark" d="M222.5 214 H149.6 Q145.6 214 145.6 218 V228 Q145.6 232 149.6 232 H222.5 Z" fill="var(--accent)" tabindex="0" data-tip="Reforecast operating income $1,150.4M vs reported $1,123.6M &mdash; over by 2.32%"/>
+            <text class="g-value em" x="138" y="227" text-anchor="end">&minus;2.3%</text>
+
+            <g class="g-label" text-anchor="middle">
+              <text x="90"  y="258">&minus;4%</text><text x="222.5" y="258">0</text>
+              <text x="355" y="258">+4%</text><text x="487" y="258">+8%</text>
+              <text x="620" y="258">+12%</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          Both input lines land close. Operating income is what remains after subtracting one
+          from the other, so a 1.6% revenue error and a 0.3% cost error compound on the
+          residual &mdash; arithmetic, not a third miss.
+        </figcaption>
+      </figure>
+
+      <div class="findings" style="margin-top:2.5rem">
+        <div class="finding">
+          <h3>Total operating expenses came in within 0.3% of plan</h3>
+          <p>
+            $2,618.4M budgeted against $2,626.1M reported, set twelve months ahead. Getting the
+            cost base right is most of what an annual plan is for, and it is the line the
+            business actually steers against through the year.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>Budgeting stock-based compensation as its own layer was worth $138M of accuracy</h3>
+          <p>
+            Pricing every expense line off revenue quietly assumes SBC scales with revenue. It
+            does not — SBC amortises grants already made, and at the cutoff it had fallen two
+            years running while revenue grew. Forecast on its own trajectory it comes to
+            $818.3M against $956.2M implied by the revenue ratio, and the reported figure was
+            $760.8M.
+          </p>
+          <p>
+            The decision was tested, not assumed. Backtesting both methods on FY2025 — an
+            outcome already known at the cutoff — the trajectory method missed by 6.7% and the
+            ratio method by 17.0%, so the layer was applied. At the six-month reforecast
+            horizon the same backtest showed the two methods level, so the simpler one was kept.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>The reforecast landed revenue within 0.34% and operating income within 2.3%</h3>
+          <p>
+            Rebuilt at the Q2 cutoff on two quarters of actuals, it also beat management's own
+            guidance and was right to: it put FY2026 revenue $22.3M above the guidance midpoint
+            and above the top of the guided range, and the reported result came in higher still.
+            Zoom guided conservatively at every FY2026 checkpoint and raised the full-year
+            number three times.
+          </p>
+        </div>
+      </div>
+
+      <div class="pull">
+        <span class="eyebrow">Where the residual sits</span>
+        <p>
+          Operating income is a residual — revenue less costs — so it inherits the error on both
+          lines at once. A 1.6% revenue error and a 0.3% cost error leave 11.2% on the profit
+          line at the twelve-month horizon. Closing that further would have meant forecasting
+          cash-cost operating leverage that the February 2025 disclosures did not support, so
+          the plan does not claim it.
+        </p>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Limits</span>
+      <h2>What I would flag before anyone relies on it</h2>
+      <ul>
+        <li>
+          This is an independent analysis of public information. The budgets and forecasts are
+          mine; they do not represent Zoom's internal plans or expectations.
+        </li>
+        <li>
+          It is a single company over a single fiscal year. The 26-point improvement from
+          reforecasting is one observation, not an estimated effect.
+        </li>
+        <li>
+          Segment revenue is disclosed rounded to $0.1M, so segment sums tie to total revenue
+          within $73K rather than exactly. The validation suite treats that as a pass and says
+          why.
+        </li>
+      </ul>
+      <pre class="cmd"><span class="c"># rebuild everything; all deliverables re-read output/model_results.json</span>
+python3 run_all.py</pre>
+    </div>
+
+    <div class="pagenav">
+      <a href="#/meme"><span>Previous</span><span>Predicting meme episodes five days out</span></a>
+      <a class="next" href="#/pricing"><span>Next</span><span>Product portfolio &amp; pricing diagnostic</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROJECT — PRICING
+     ========================================================== -->
+<section class="view" id="v-pricing" data-title="Portfolio &amp; Pricing Diagnostic — Ziyao Xiao">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="crumb" href="#/">← All work</a>
+      <p class="eyebrow" style="margin-top:1.5rem">Margin · pricing · working capital</p>
+      <h1>Where a $45M manufacturer's profit actually comes from</h1>
+      <p class="lede">
+        A product-level diagnostic of revenue, gross margin, channel pricing and inventory
+        capital, ending in three portfolio scenarios sized against the revenue each one costs.
+      </p>
+      <dl class="factsheet">
+        <div class="fact"><dt>Data</dt><dd>Microsoft AdventureWorks OLTP</dd></div>
+        <div class="fact"><dt>Analysis date</dt><dd>2025-06-29 (max order date)</dd></div>
+        <div class="fact"><dt>Window</dt><dd>L12M 2024-07 → 2025-06</dd></div>
+        <div class="fact"><dt>Scope</dt><dd>121,317 order lines · 197 active SKUs</dd></div>
+        <div class="fact"><dt>Validation</dt><dd>24-check DQ audit, zero warnings</dd></div>
+        <div class="fact"><dt>Stack</dt><dd>Python, DuckDB/SQL, PuLP/CBC</dd></div>
+      </dl>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">The question</span>
+      <h2>A healthy top line hiding two structural problems</h2>
+      <p>
+        Trailing-twelve-month revenue is $45.0M and gross profit is $6.2M — a 13.8% gross
+        margin, which for a manufacturer of this kind is thin enough to be worth taking apart.
+        Two questions follow: which products and channels are actually contributing, and how
+        much cash is sitting in stock that no longer sells?
+      </p>
+      <p>
+        Costing matters here more than the analysis does. Gross profit uses the standard cost in
+        force on each order's own date, matched from the cost history table rather than the
+        current cost — 64 lines fall back to the latest cost where no dated record exists. Using
+        today's cost against last year's revenue would have moved the margin materially.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Result</span>
+      <h2>The wholesale channel does not cover its own cost of goods</h2>
+
+      <figure class="chart">
+        <div class="chart-title">Gross margin by channel, last twelve months</div>
+        <div class="chart-sub">Wholesale carries 65% of net sales and contributes negative gross profit.</div>
+        <div class="svg-hold">
+          <svg viewBox="0 0 640 180" role="img" aria-label="Gross margin by channel. Online list price 41.4 percent on 15.6 million dollars net sales. Reseller wholesale negative 0.8 percent on 29.4 million dollars net sales.">
+            <g class="g-grid">
+              <line x1="190" y1="24" x2="190" y2="140"/><line x1="333" y1="24" x2="333" y2="140"/>
+              <line x1="405" y1="24" x2="405" y2="140"/><line x1="477" y1="24" x2="477" y2="140"/>
+              <line x1="548" y1="24" x2="548" y2="140"/><line x1="620" y1="24" x2="620" y2="140"/>
+            </g>
+            <line class="g-axis" x1="262" y1="20" x2="262" y2="144"/>
+
+            <text class="g-cat" x="178" y="48" text-anchor="end">Online (list price)</text>
+            <text class="g-label" x="178" y="64" text-anchor="end">$15.6M net sales</text>
+            <path class="g-mark" d="M262 38 H555 Q559 38 559 42 V60 Q559 64 555 64 H262 Z" fill="var(--accent)" tabindex="0" data-tip="Online: $15.60M net sales, $6.46M gross profit, 41.4% margin, full price realisation"/>
+            <text class="g-value em" x="567" y="55">+41.4%</text>
+
+            <text class="g-cat" x="178" y="106" text-anchor="end">Reseller (wholesale)</text>
+            <text class="g-label" x="178" y="122" text-anchor="end">$29.4M net sales</text>
+            <path class="g-mark" d="M262 96 H260 Q256 96 256 100 V118 Q256 122 260 122 H262 Z" fill="var(--adverse)" tabindex="0" data-tip="Reseller: $29.39M net sales, −$236K gross profit, −0.8% margin, 58.8% price realisation"/>
+            <text class="g-value em" x="248" y="113" text-anchor="end" fill="var(--adverse)">−0.8%</text>
+
+            <g class="g-label" text-anchor="middle">
+              <text x="190" y="162">−10%</text><text x="262" y="162">0</text>
+              <text x="405" y="162">+20%</text><text x="548" y="162">+40%</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          Realised wholesale price is 58.8% of list. At that discount the channel returns
+          −$236K of gross profit on $29.4M of sales — before any allocation of overhead.
+        </figcaption>
+      </figure>
+
+      <div class="findings" style="margin-top:2.5rem">
+        <div class="finding">
+          <h3>33 SKUs are sold below cost, on $4.4M of revenue</h3>
+          <p>
+            Not a rounding artefact and not concentrated in one obsolete line — these are
+            products carrying real volume at a negative unit margin. The list is the shortest
+            actionable output in the project: 33 pricing decisions, each with its revenue at
+            risk attached.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>$8.4M of inventory sits on 79 SKUs that are no longer sold</h3>
+          <p>
+            That is 44% of total finished-goods inventory value backing products with zero
+            trailing-twelve-month velocity. The stock is a snapshot with no batch ageing, so I
+            could not compute true days-in-stock; I used months-of-supply and days-since-last-sale
+            as proxies and said so rather than inventing an ageing profile.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>The balanced assortment is solved, not chosen by judgement</h3>
+          <p>
+            Which SKUs to keep is a constrained optimisation, so I wrote it as one: a binary
+            linear program (PuLP/CBC) minimising inventory capital subject to revenue,
+            gross-profit and category/subcategory coverage floors. The balanced scenario keeps
+            156 of 197 SKUs, retains 97.0% of revenue and 98.0% of gross profit, and releases
+            <strong>$2.22M</strong> — 21% — of inventory capital. Ten automated post-solve
+            checks verify the answer, including an exact-penny revenue reconciliation.
+          </p>
+          <p>
+            This is a scenario estimate under stated assumptions, not a realised saving, and it
+            is labelled that way everywhere it appears.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>Concentration is severe enough to change how the portfolio is managed</h3>
+          <p>
+            41 Core Winner SKUs earn more gross profit than the other 138 actively-sold SKUs put
+            together, and the top 20 SKUs generate 59% of revenue and 64% of gross profit. The
+            five-segment framework uses category-relative thresholds rather than portfolio-wide
+            ones, so a low-margin product is judged against its own category instead of against
+            the bikes that dominate the book.
+          </p>
+        </div>
+      </div>
+
+      <p style="margin-top:2rem">
+        The governance layer is a six-rule decision engine whose percentile thresholds are
+        re-derived from the data on every run, emitting one auditable primary recommendation per
+        SKU — it flags 94 of 197 active SKUs for pricing, dead-stock, inventory or
+        rationalisation review. Dead-stock risk itself is a transparent percentile-weighted score
+        across inventory value, months-of-supply, sale recency and margin, and it is
+        weight-sensitivity tested: rank correlation stays above 0.97 under ±10pp shifts in the
+        weights, so the ranking is not an artefact of how I set them.
+      </p>
+
+      <div class="datatable">
+        <table>
+          <caption class="visually-hidden">Portfolio segments</caption>
+          <thead>
+            <tr><th scope="col">Segment</th><th scope="col">SKUs</th><th scope="col">L12M net sales</th><th scope="col">L12M gross profit</th><th scope="col">Inventory value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Core Winners</td><td>41</td><td>$15.80M</td><td>$3.71M</td><td>$2.99M</td></tr>
+            <tr><td>Premium Niche</td><td>49</td><td>$7.83M</td><td>$1.42M</td><td>$3.35M</td></tr>
+            <tr><td>Inventory Review</td><td>13</td><td>$1.42M</td><td>$0.01M</td><td>$0.69M</td></tr>
+            <tr class="hi"><td>Delisted — legacy stock</td><td>98</td><td>$0.03M</td><td>$0.00M</td><td>$8.44M</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted); font-size:var(--fs-sm); max-width:var(--measure)">
+        The highlighted row is the finding: the segment with almost no sales holds the largest
+        block of capital.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Limits</span>
+      <h2>What I would flag before anyone relies on it</h2>
+      <ul>
+        <li>
+          AdventureWorks is Microsoft's sample database. It behaves like a real transactional
+          system but the business it describes is not real, and its tail has artefacts — reseller
+          orders stop on 30 April 2025 while online orders continue to 29 June.
+        </li>
+        <li>
+          Inventory is a single snapshot without batch or receipt dates. Every ageing statement
+          in the project is a proxy, and is labelled as one.
+        </li>
+        <li>
+          The −0.8% wholesale margin is gross margin only. A full channel P&amp;L would need
+          cost-to-serve, which the source data does not carry.
+        </li>
+      </ul>
+    </div>
+
+    <div class="pagenav">
+      <a href="#/zoom"><span>Previous</span><span>Zoom FY2026 FP&amp;A planning cycle</span></a>
+      <a class="next" href="#/credit"><span>Next</span><span>Consumer credit risk &amp; underwriting policy</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROJECT — CREDIT RISK
+     ========================================================== -->
+<section class="view" id="v-credit" data-title="Credit Risk &amp; Underwriting Policy — Ziyao Xiao">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="crumb" href="#/">← All work</a>
+      <p class="eyebrow" style="margin-top:1.5rem">Credit risk · portfolio analytics</p>
+      <h1>A governable scorecard, and the policy it does and does not support</h1>
+      <p class="lede">
+        A governable WOE/logistic scorecard built on 2.26M LendingClub loans, monitored for
+        drift, then tested against the lender's own incumbent ranking at matched approval rates —
+        where it loses on dollars, for a reason worth naming.
+      </p>
+      <dl class="factsheet">
+        <div class="fact"><dt>Data</dt><dd>LendingClub 2007–2018Q4, 2,260,668 loans</dd></div>
+        <div class="fact"><dt>Development set</dt><dd>546,016 seasoned 36-month loans</dd></div>
+        <div class="fact"><dt>Portfolio scope</dt><dd>$32.83bn originated principal</dd></div>
+        <div class="fact"><dt>Model</dt><dd>20-variable WOE scorecard + XGBoost benchmark</dd></div>
+        <div class="fact"><dt>Tests</dt><dd>20 on the WOE/KS toolkit</dd></div>
+        <div class="fact"><dt>Stack</dt><dd>Python, statsmodels, XGBoost, Parquet</dd></div>
+      </dl>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">The question</span>
+      <h2>Seasoning changes the answer before modelling starts</h2>
+      <p>
+        Measure the bad rate across every loan with a resolved outcome and you get 19.98%.
+        Measure it only on loans that have had time to fully season and you get 14.87%. The
+        difference is 5.11 percentage points — a 34% relative overstatement — and it is entirely
+        an artefact: recent vintages resolve early almost only through charge-off, while their
+        eventual full payers are still marked current.
+      </p>
+      <p>
+        Getting this wrong does not throw an error. It produces a plausible number that is
+        wrong by a third, which is the dangerous kind. The population waterfall from 2.26M loans
+        down to the 546,016-loan development set exists so that every exclusion is visible and
+        arguable.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Method</span>
+      <h2>Choosing the governable model on purpose</h2>
+      <div class="datatable">
+        <table>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Sample</th><th scope="col">n</th><th scope="col">AUC</th><th scope="col">KS</th></tr>
+          </thead>
+          <tbody>
+            <tr class="hi"><td>WOE / logistic scorecard</td><td>Held-out test</td><td>163,805</td><td>0.6722</td><td>0.2486</td></tr>
+            <tr><td>XGBoost benchmark</td><td>Held-out test</td><td>163,805</td><td>0.6972</td><td>0.2882</td></tr>
+            <tr class="hi"><td>WOE / logistic scorecard</td><td>Out-of-time 2015</td><td>283,024</td><td>0.6722</td><td>0.2503</td></tr>
+            <tr><td>XGBoost benchmark</td><td>Out-of-time 2015</td><td>283,024</td><td>0.6967</td><td>0.2858</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        XGBoost is better by 0.025 AUC. That is the concrete, quantified price of choosing a
+        model a credit committee can actually govern — not a rounding error, and not a landslide.
+        It is also over-fitted as configured: train AUC 0.7481 against test 0.6972, with early
+        stopping never firing. It is a fair benchmark, not a production candidate.
+      </p>
+      <p>
+        The scorecard's out-of-time AUC equals its random-hold-out AUC to four decimals and its
+        KS is marginally higher. All 20 coefficients carry the correct sign, every p-value is
+        below 0.005, and the highest variance inflation factor is 3.97 against a ceiling of 10.
+      </p>
+      <div class="pull">
+        <span class="eyebrow">Why the toolkit ships with its own test suite</span>
+        <p>
+          Bin labels were being built twice from two sources, so at a cut point of 12.635000228
+          one path produced "12.63" and the other "12.64"; the lookup missed and those bins
+          silently scored WOE = 0, affecting 5 of 46 numeric variables. Separately, KS ignored
+          ties — a model scoring every applicant identically reported KS = 0.67 instead of 0.
+          Neither threw an error. The 20-test suite exists because of them.
+        </p>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Result</span>
+      <h2>Tightening the cutoff avoids $14.4M of losses</h2>
+
+      <figure class="chart">
+        <div class="chart-title">Underwriting cutoff simulation, held-out test sample</div>
+        <div class="chart-sub">163,805 loans · $2.081bn principal. Dollar loss rate as a share of booked principal.</div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>Challenger score cutoff</span>
+          <span><i style="background:var(--adverse)"></i>Incumbent policy (decline sub-grade E–G)</span>
+        </div>
+        <div class="svg-hold">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Underwriting cutoff simulation. As approval rate falls from 98 percent to 70 percent, dollar loss rate falls from 6.61 percent to 4.79 percent. The incumbent policy at 95.66 percent approval has a 6.38 percent dollar loss rate, marginally better than the challenger's 6.40 percent at the same approval rate.">
+            <g class="g-grid">
+              <line x1="70" y1="250" x2="620" y2="250"/><line x1="70" y1="208" x2="620" y2="208"/>
+              <line x1="70" y1="166" x2="620" y2="166"/><line x1="70" y1="124" x2="620" y2="124"/>
+              <line x1="70" y1="82" x2="620" y2="82"/><line x1="70" y1="40" x2="620" y2="40"/>
+            </g>
+            <g class="g-label" text-anchor="end">
+              <text x="60" y="254">4.5%</text><text x="60" y="212">5.0%</text>
+              <text x="60" y="170">5.5%</text><text x="60" y="128">6.0%</text>
+              <text x="60" y="86">6.5%</text><text x="60" y="44">7.0%</text>
+            </g>
+            <line class="g-axis" x1="70" y1="266" x2="620" y2="266"/>
+
+            <polyline points="104,226 276,176 448,127 546,90 558,85 586,73"
+              fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+            <circle class="g-mark" cx="104" cy="226" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="P6 — cutoff 559.4: approve 70.0%, bad rate 10.07%, dollar loss 4.79%"/>
+            <circle class="g-mark" cx="276" cy="176" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="P5 — cutoff 553.6: approve 80.0%, bad rate 11.19%, dollar loss 5.38%"/>
+            <circle class="g-mark" cx="448" cy="127" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="P4 — cutoff 546.0: approve 90.0%, bad rate 12.38%, dollar loss 5.97%"/>
+            <circle class="g-mark" cx="546" cy="90" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="P1 — cutoff 538.8, matched to current approval: approve 95.66%, bad rate 13.21%, dollar loss 6.40%"/>
+            <circle class="g-mark" cx="586" cy="73" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="P3 — cutoff 533.3: approve 98.0%, bad rate 13.61%, dollar loss 6.61%"/>
+
+            <path class="g-mark" d="M546 85 L553 92 L546 99 L539 92 Z" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" stroke-linejoin="round" tabindex="0" data-tip="P0 — current policy, decline sub-grade E–G: approve 95.66%, bad rate 13.34%, dollar loss 6.38%"/>
+
+            <g>
+              <line x1="548" y1="84" x2="470" y2="46" stroke="var(--rule-strong)" stroke-width="1"/>
+              <text class="g-value" x="466" y="36" text-anchor="end">6.38% vs 6.40%</text>
+              <text class="g-label" x="466" y="50" text-anchor="end">at the same approval rate</text>
+            </g>
+
+            <g class="g-label" text-anchor="middle">
+              <text x="104" y="284">70%</text><text x="276" y="284">80%</text>
+              <text x="448" y="284">90%</text><text x="586" y="284">98%</text>
+            </g>
+            <text class="g-label" x="345" y="299" text-anchor="middle">Approval rate</text>
+          </svg>
+        </div>
+        <figcaption>
+          Tightening from 95.7% to 70% approval cuts the dollar loss rate from 6.40% to 4.79%.
+          But at the incumbent's own approval rate the two rankings are indistinguishable — and
+          across 36 approval levels tested, the incumbent wins on dollar loss rate at 35 of them.
+        </figcaption>
+      </figure>
+
+      <div class="findings" style="margin-top:2.5rem">
+        <div class="finding">
+          <h3>The monitoring alarm that fires is not a credit story</h3>
+          <p>
+            Score PSI never approaches the 0.25 significant-shift threshold, peaking at 0.1029 in
+            2018Q4. But characteristic stability flags <code>application_type</code> at CSI 0.6315 —
+            because LendingClub introduced joint applications during the window. The alarm is
+            real; the naive diagnosis would have been wrong.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>The framework extends to fraud, where the same threshold logic applies</h3>
+          <p>
+            A second module runs card-transaction fraud detection on 284,807 transactions at a
+            0.17% fraud rate — an XGBoost classifier at 0.80 PR-AUC, with an operating point
+            chosen to catch 74% of fraud at 94% precision. Same discipline: the model produces a
+            ranking, and the threshold is a business decision made against a stated cost of
+            review.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>The simulation specified what the score can and cannot set</h3>
+          <p>
+            Run at the incumbent's own approval rate, the score swaps out 5,715 loans defaulting
+            at 31.02% for 5,715 defaulting at 27.30% &mdash; 213 net bads avoided. On dollars the
+            same swap costs $404K, because the loans it adds are larger than the loans it drops.
+            That pattern holds across the range: the challenger wins on count bad rate at 21 of
+            36 approval levels and on dollar loss rate at 1 of 36.
+          </p>
+          <p>
+            The cause is a target definition, not a defect. The scorecard predicts whether a loan
+            defaults, weighting a $1,000 loan and a $35,000 loan equally, while the incumbent
+            sub-grade is assigned with exposure in view. So the deliverable carries a specific
+            scope limit and its fix: a score ranked on probability of default sets approval
+            policy, not dollar-loss policy, until it is refitted on an exposure- or loss-weighted
+            target or paired with EAD and LGD.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Limits</span>
+      <h2>What I would flag before anyone relies on it</h2>
+      <ul>
+        <li>
+          KS 0.2486 sits at the bottom of the 0.25–0.45 band typical of production consumer
+          scorecards. Two honest reasons: this is LendingClub's already-accepted book, so the
+          easy separation is gone; and grade, sub-grade and interest rate were deliberately
+          withheld so the model is not re-deriving the incumbent's own answer.
+        </li>
+        <li>
+          There are no rejected applications in the file, so approval rates are measured within
+          accepted loans and are not comparable to a true application-level approval rate.
+        </li>
+        <li>
+          There is no monthly payment panel — one status per loan. A true delinquency migration
+          matrix cannot be computed, so the project produces an observed static-pool status
+          ladder plus an explicitly labelled flow-rate approximation.
+        </li>
+      </ul>
+      <pre class="cmd"><span class="c"># the toolkit tests run first, deliberately</span>
+python3 src/test_woe.py
+python3 src/p00b_to_parquet.py   <span class="c"># 1.6GB CSV → 209MB Parquet in 23s</span>
+python3 src/p03_scorecard.py     <span class="c"># WOE/LR scorecard + XGBoost benchmark</span>
+python3 src/p05_policy.py        <span class="c"># cutoff simulation + swap sets</span></pre>
+    </div>
+
+    <div class="pagenav">
+      <a href="#/pricing"><span>Previous</span><span>Product portfolio &amp; pricing diagnostic</span></a>
+      <a class="next" href="#/routing"><span>Next</span><span>Complaint routing &amp; operational capacity</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROJECT — ROUTING
+     ========================================================== -->
+<section class="view" id="v-routing" data-title="Complaint Routing &amp; Capacity — Ziyao Xiao">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="crumb" href="#/">← All work</a>
+      <p class="eyebrow" style="margin-top:1.5rem">Business analysis · operations</p>
+      <h1>Routing 8.18M complaints to the team that can actually resolve them</h1>
+      <p class="lede">
+        The analysis that mattered here was not the model. It was noticing that the obvious
+        target variable described the product a customer holds, not the work a queue has to do.
+      </p>
+      <dl class="factsheet">
+        <div class="fact"><dt>Data</dt><dd>CFPB public complaint database</dd></div>
+        <div class="fact"><dt>Period</dt><dd>Jan 2024 – Dec 2025 · 8,177,245 rows</dd></div>
+        <div class="fact"><dt>Scanned</dt><dd>17,086,230 rows in the bulk archive</dd></div>
+        <div class="fact"><dt>Split</dt><dd>Time-based 70 / 15 / 15</dd></div>
+        <div class="fact"><dt>Validation</dt><dd>19 / 19 data checks · 62 pytest · UAT 17/17</dd></div>
+        <div class="fact"><dt>Stack</dt><dd>Python, scikit-learn, Streamlit</dd></div>
+      </dl>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">The question</span>
+      <h2>Predicting the product is a keyword exercise, not a routing decision</h2>
+      <p>
+        The natural first framing is to predict a complaint's product from its narrative. It
+        scores well and it is worthless twice over. It degrades into keyword recognition — the
+        narrative usually contains the word "mortgage" — and in a real operation the product is
+        already known from the account before anyone reads the text.
+      </p>
+      <p>
+        So I rebuilt the target from the operational side: which of ten handling queues should
+        receive this complaint, derived by mapping CFPB issue and sub-issue pairs onto the teams
+        that would actually work them. The mapping is a documented artefact, not a hidden step —
+        it ships as a reviewable CSV because it is the part an operations manager would argue
+        with.
+      </p>
+      <div class="pull">
+        <span class="eyebrow">The insight the mapping turned on</span>
+        <p>
+          The sub-issue "Information belongs to someone else" separates identity theft from
+          ordinary credit-report disputes. Those are different investigations, different
+          evidence, different teams — and the product label puts them in the same bucket.
+        </p>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Result</span>
+      <h2>A workload that can be staffed against</h2>
+
+      <figure class="chart">
+        <div class="chart-title">Complaint volume by operational routing queue</div>
+        <div class="chart-sub">Share of all 8,177,245 complaints, Jan 2024 – Dec 2025.</div>
+        <div class="svg-hold">
+          <svg viewBox="0 0 640 268" role="img" aria-label="Complaint volume by routing queue. Identity Theft and Fraud 40.1 percent, Credit Report Accuracy 16.7 percent, Credit Report Access and Use 16.5 percent, Dispute Investigation Escalation 16.4 percent, Debt Collection Practices 4.7 percent, Deposit Account Servicing 1.6 percent, Loan and Mortgage Servicing 1.4 percent, Card Billing and Disputes 1.3 percent, Payments and Money Movement 0.9 percent, Other Specialist Review 0.5 percent.">
+            <line class="g-axis" x1="228" y1="18" x2="228" y2="252"/>
+
+            <text class="g-cat" x="218" y="31" text-anchor="end">Identity Theft &amp; Fraud</text>
+            <path class="g-mark" d="M228 20 H556 Q560 20 560 24 V32 Q560 36 556 36 H228 Z" fill="var(--accent)" tabindex="0" data-tip="Identity Theft &amp; Fraud — 3,279,147 complaints, 40.1%"/>
+            <text class="g-value em" x="568" y="31">40.1%</text>
+
+            <text class="g-cat" x="218" y="54" text-anchor="end">Credit Report Accuracy</text>
+            <path class="g-mark" d="M228 43 H361.9 Q365.9 43 365.9 47 V55 Q365.9 59 361.9 59 H228 Z" fill="var(--accent)" tabindex="0" data-tip="Credit Report Accuracy — 16.65% of complaints"/>
+            <text class="g-value" x="374" y="54">16.7%</text>
+
+            <text class="g-cat" x="218" y="77" text-anchor="end">Credit Report Access &amp; Use</text>
+            <path class="g-mark" d="M228 66 H360.4 Q364.4 66 364.4 70 V78 Q364.4 82 360.4 82 H228 Z" fill="var(--accent)" tabindex="0" data-tip="Credit Report Access &amp; Use — 16.48% of complaints"/>
+            <text class="g-value" x="372" y="77">16.5%</text>
+
+            <text class="g-cat" x="218" y="100" text-anchor="end">Dispute Investigation Escalation</text>
+            <path class="g-mark" d="M228 89 H359.5 Q363.5 89 363.5 93 V101 Q363.5 105 359.5 105 H228 Z" fill="var(--accent)" tabindex="0" data-tip="Dispute Investigation Escalation — 16.36% of complaints"/>
+            <text class="g-value" x="372" y="100">16.4%</text>
+
+            <text class="g-cat" x="218" y="123" text-anchor="end">Debt Collection Practices</text>
+            <path class="g-mark" d="M228 112 H262.5 Q266.5 112 266.5 116 V124 Q266.5 128 262.5 128 H228 Z" fill="var(--accent)" tabindex="0" data-tip="Debt Collection Practices — 4.65% of complaints"/>
+            <text class="g-value" x="275" y="123">4.7%</text>
+
+            <text class="g-cat" x="218" y="146" text-anchor="end">Deposit Account Servicing</text>
+            <rect class="g-mark" x="228" y="135" width="13.2" height="16" fill="var(--accent)" tabindex="0" data-tip="Deposit Account Servicing — 1.60% of complaints"/>
+            <text class="g-value" x="249" y="146">1.6%</text>
+
+            <text class="g-cat" x="218" y="169" text-anchor="end">Loan &amp; Mortgage Servicing</text>
+            <rect class="g-mark" x="228" y="158" width="11.9" height="16" fill="var(--accent)" tabindex="0" data-tip="Loan &amp; Mortgage Servicing — 1.44% of complaints"/>
+            <text class="g-value" x="248" y="169">1.4%</text>
+
+            <text class="g-cat" x="218" y="192" text-anchor="end">Card Billing &amp; Disputes</text>
+            <rect class="g-mark" x="228" y="181" width="10.8" height="16" fill="var(--accent)" tabindex="0" data-tip="Card Billing &amp; Disputes — 1.30% of complaints"/>
+            <text class="g-value" x="247" y="192">1.3%</text>
+
+            <text class="g-cat" x="218" y="215" text-anchor="end">Payments &amp; Money Movement</text>
+            <rect class="g-mark" x="228" y="204" width="7.8" height="16" fill="var(--accent)" tabindex="0" data-tip="Payments &amp; Money Movement — 0.94% of complaints"/>
+            <text class="g-value" x="244" y="215">0.9%</text>
+
+            <text class="g-cat" x="218" y="238" text-anchor="end">Other Specialist Review</text>
+            <rect class="g-mark" x="228" y="227" width="4" height="16" fill="var(--accent)" tabindex="0" data-tip="Other Specialist Review — 0.48% of complaints"/>
+            <text class="g-value" x="240" y="238">0.5%</text>
+          </svg>
+        </div>
+        <figcaption>
+          The product field puts 87.8% of these complaints into a single category. The queue
+          taxonomy brings the largest class down to 40.1% and produces four queues of
+          comparable size — which is a staffing plan rather than a label.
+        </figcaption>
+      </figure>
+
+      <div class="findings" style="margin-top:2.5rem">
+        <div class="finding">
+          <h3>The threshold is set from observed accuracy, not from the raw score</h3>
+          <p>
+            Calibration was tested before the score was trusted as a probability: expected
+            calibration error came to 0.058 raw against 0.131 after Platt scaling, so the raw
+            model was kept and the threshold rebased onto the accuracy actually observed within
+            each score band. That is the more robust construction regardless, and it is what the
+            pilot policy runs on.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>More automation stopped adding value well before the coverage curve peaked</h3>
+          <p>
+            Relaxing the threshold from 0.80 to 0.55 raises coverage from 46% to 76% — and drops
+            routing accuracy from 85.4% to 75.9%. Rework from misroutes eats the gain. The
+            recommended pilot setting is the conservative one; the higher-automation setting is
+            recorded as upside to earn through monitored production performance, not a launch
+            configuration.
+          </p>
+        </div>
+      </div>
+
+      <div class="finding" style="margin-top:2rem">
+        <h3>The model is one deliverable; the requirements package is the other</h3>
+        <p>
+          A routing change is a process change, so the project carries the artefacts an
+          operating team would actually need to approve one: an As-Is map of the manual triage
+          workflow and its four friction points, a To-Be human-in-the-loop process gated on the
+          score threshold, 10 business requirements, 16 functional requirements and 15 user
+          stories, a full requirements traceability matrix, and a 17-case UAT plan executed at
+          17 of 17 passed.
+        </p>
+      </div>
+
+      <div class="pull">
+        <span class="eyebrow">How the launch setting was chosen</span>
+        <p>
+          The 0.80 threshold I selected on validation data delivered 85.4% routing accuracy
+          there — and 82.7% on the later, untouched test period, below the 85% floor I had set.
+          I did not go back and re-pick the threshold, because tuning against the final test
+          period destroys the only unbiased estimate in the project. I changed the recommendation
+          instead: launch as advisory decision support, monitor routing accuracy against
+          analyst-confirmed outcomes, and set the production threshold from live evidence.
+        </p>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Limits</span>
+      <h2>What I would flag before anyone relies on it</h2>
+      <ul>
+        <li>
+          NovaPay Financial is a fictional company. CFPB's public database is used as a proxy
+          for a servicer's own complaint intake; the operating assumptions around it are mine.
+        </li>
+        <li>
+          Only 24.9% of complaints carry a public narrative, and narrative availability varies by
+          queue from 18.6% to 78.4%. The model can only see the subset that has text, and that
+          subset is not representative.
+        </li>
+        <li>
+          Final test accuracy is 59.6% against a 30.6% baseline, with 77.1% top-two accuracy. It
+          is a decision-support signal, not a resolution engine, and the recommendation is scoped
+          to match.
+        </li>
+      </ul>
+      <pre class="cmd">python run_all.py --skip-acquire   <span class="c"># ~9 min, includes retraining</span>
+pytest -q                          <span class="c"># 62 tests</span>
+streamlit run dashboard/app.py</pre>
+    </div>
+
+    <div class="pagenav">
+      <a href="#/credit"><span>Previous</span><span>Consumer credit risk &amp; underwriting policy</span></a>
+      <a class="next" href="#/cyber"><span>Next</span><span>Vulnerability &amp; detection risk prioritisation</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROJECT — CYBER
+     ========================================================== -->
+<section class="view" id="v-cyber" data-title="Risk Prioritisation Platform — Ziyao Xiao">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="crumb" href="#/">← All work</a>
+      <p class="eyebrow" style="margin-top:1.5rem">Risk analytics · threshold economics</p>
+      <h1>From 7,610 open findings to a queue of eight</h1>
+      <p class="lede">
+        Live vulnerability intelligence joined to an enterprise estate, and four intrusion
+        detection models re-scored at realistic attack prevalence — where the deployment decision
+        turns out to be the threshold, not the algorithm.
+      </p>
+      <dl class="factsheet">
+        <div class="fact"><dt>Vulnerabilities</dt><dd>47,045 CVEs · 1,665 KEV · 358,265 EPSS</dd></div>
+        <div class="fact"><dt>Network data</dt><dd>UNSW-NB15, 257,673 flows</dd></div>
+        <div class="fact"><dt>Estate</dt><dd>2,000 simulated assets · 18,351 exposures</dd></div>
+        <div class="fact"><dt>Warehouse</dt><dd>DuckDB · 12 tables, 13 views</dd></div>
+        <div class="fact"><dt>Validation</dt><dd>30 data-quality checks · 161 tests</dd></div>
+        <div class="fact"><dt>Stack</dt><dd>Python, DuckDB, scikit-learn, Streamlit</dd></div>
+      </dl>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">The question</span>
+      <h2>Two questions a security team has to answer every week</h2>
+      <p>
+        Of thousands of open vulnerabilities, which handful should be fixed first? And of
+        hundreds of thousands of network events, which are attacks — and how many alerts can the
+        team realistically review? Both are capacity questions dressed as technical ones, which
+        is why they belong in an analyst's remit.
+      </p>
+      <p>
+        Vulnerability intelligence comes from NVD, CISA KEV and FIRST EPSS, all real and live.
+        The asset estate, exposure mapping and remediation records are simulated for a fictional
+        agency, and every table says which it is.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Result</span>
+      <h2>An alert volume the team can actually work</h2>
+
+      <figure class="chart">
+        <div class="chart-title">Random Forest detection performance at 1% attack prevalence</div>
+        <div class="chart-sub">The benchmark set is 55% attacks. Production traffic is not, so the operating point is recomputed.</div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>Recall — attacks caught</span>
+          <span><i style="background:var(--adverse)"></i>Precision — alerts that are real</span>
+        </div>
+        <div class="svg-hold">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Detection performance at one percent prevalence. At threshold 0.50 recall is 0.976 and precision 0.048, giving 19.8 false alerts per true attack. At 0.95 recall is 0.777 and precision 0.848, 0.18 false alerts. At 0.993 recall is 0.480 and precision 0.994, 0.006 false alerts.">
+            <g class="g-grid">
+              <line x1="70" y1="230" x2="620" y2="230"/><line x1="70" y1="192" x2="620" y2="192"/>
+              <line x1="70" y1="154" x2="620" y2="154"/><line x1="70" y1="116" x2="620" y2="116"/>
+              <line x1="70" y1="78" x2="620" y2="78"/><line x1="70" y1="40" x2="620" y2="40"/>
+            </g>
+            <g class="g-label" text-anchor="end">
+              <text x="60" y="234">0</text><text x="60" y="196">0.2</text><text x="60" y="158">0.4</text>
+              <text x="60" y="120">0.6</text><text x="60" y="82">0.8</text><text x="60" y="44">1.0</text>
+            </g>
+            <line class="g-axis" x1="70" y1="230" x2="620" y2="230"/>
+
+            <!-- group 1: threshold 0.50 -->
+            <path class="g-mark" d="M148 45 h34 a4 4 0 0 1 4 4 V230 H144 V49 a4 4 0 0 1 4 -4 Z" fill="var(--accent)" tabindex="0" data-tip="Threshold 0.50 — recall 0.976"/>
+            <text class="g-value" x="165" y="38" text-anchor="middle">0.976</text>
+            <path class="g-mark" d="M192 221 h34 a4 4 0 0 1 4 4 V230 H188 V225 a4 4 0 0 1 4 -4 Z" fill="var(--adverse)" tabindex="0" data-tip="Threshold 0.50 — precision 0.048 at 1% prevalence"/>
+            <text class="g-value" x="209" y="213" text-anchor="middle">0.048</text>
+
+            <!-- group 2: threshold 0.95 -->
+            <path class="g-mark" d="M308 82 h34 a4 4 0 0 1 4 4 V230 H304 V86 a4 4 0 0 1 4 -4 Z" fill="var(--accent)" tabindex="0" data-tip="Threshold 0.95 — recall 0.777"/>
+            <text class="g-value" x="325" y="75" text-anchor="middle">0.777</text>
+            <path class="g-mark" d="M352 69 h34 a4 4 0 0 1 4 4 V230 H348 V73 a4 4 0 0 1 4 -4 Z" fill="var(--adverse)" tabindex="0" data-tip="Threshold 0.95 — precision 0.848 at 1% prevalence"/>
+            <text class="g-value" x="369" y="61" text-anchor="middle">0.848</text>
+
+            <!-- group 3: threshold 0.993 -->
+            <path class="g-mark" d="M468 139 h34 a4 4 0 0 1 4 4 V230 H464 V143 a4 4 0 0 1 4 -4 Z" fill="var(--accent)" tabindex="0" data-tip="Threshold 0.993 — recall 0.480"/>
+            <text class="g-value" x="485" y="131" text-anchor="middle">0.480</text>
+            <path class="g-mark" d="M512 42 h34 a4 4 0 0 1 4 4 V230 H508 V46 a4 4 0 0 1 4 -4 Z" fill="var(--adverse)" tabindex="0" data-tip="Threshold 0.993 — precision 0.994 at 1% prevalence"/>
+            <text class="g-value" x="529" y="34" text-anchor="middle">0.994</text>
+
+            <g text-anchor="middle">
+              <text class="g-cat" x="187" y="252">Threshold 0.50 (default)</text>
+              <text class="g-value em" x="187" y="272" fill="var(--adverse)">19.8 false alerts</text>
+              <text class="g-label" x="187" y="288">per true attack</text>
+
+              <text class="g-cat" x="347" y="252">Threshold 0.95</text>
+              <text class="g-value em" x="347" y="272">0.18 false alerts</text>
+              <text class="g-label" x="347" y="288">per true attack</text>
+
+              <text class="g-cat" x="507" y="252">Threshold 0.993</text>
+              <text class="g-value em" x="507" y="272">0.006 false alerts</text>
+              <text class="g-label" x="507" y="288">per true attack</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          At its default threshold the model catches 97.6% of attacks and buries them under
+          twenty false alerts each. Moving to 0.95 gives up a fifth of the recall and cuts the
+          review burden by a factor of a hundred. That trade is a staffing decision, and it
+          belongs to the SOC manager, not the model.
+        </figcaption>
+      </figure>
+
+      <p style="margin-top:2rem">
+        The recommended operating point is the one that fits a defined analyst alert budget:
+        catch 48% of attacks at 99.4% precision. Choosing it required knowing the benchmark was
+        contaminated — train/test leakage was measured at 10.4%, and performance re-checked on a
+        leakage-free strict test set held up within one point of PR-AUC (0.985), so the ranking
+        is real even though the headline number was flattering.
+      </p>
+
+      <div class="findings" style="margin-top:2.5rem">
+        <div class="finding">
+          <h3>Severity alone would defer a vulnerability that is being exploited right now</h3>
+          <p>
+            CVE-2026-60137 scores CVSS 5.9 — below the conventional 7.0 remediation threshold —
+            yet sits in the CISA KEV catalog with an EPSS of 0.731, on internet-facing web
+            servers. A severity-only policy defers it indefinitely. The prioritisation model
+            combines severity with confirmed exploitation, exploitation probability and asset
+            exposure, and publishes its weights plus a sensitivity analysis across four
+            alternative weightings.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>The 2026 NVD policy change did the opposite of what commentary assumed</h3>
+          <p>
+            When NIST moved to risk-based triage in April 2026, NVD-authored CVSS coverage
+            roughly halved, from 34.5% to 17.6%. But <em>effective</em> severity coverage from any
+            source rose, 93.7% to 97.9%, as CNA and CISA-ADP scores absorbed the shortfall. The
+            real damage landed on product mapping — 63.1% to 52.8% — which is what lets a scanner
+            match a CVE to an asset automatically. The operational cost is more manual triage,
+            not less severity information.
+          </p>
+          <p>
+            This was only measurable because CVSS is stored per authoring source rather than
+            collapsed into one field. The schema decision was the finding.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>Eight critical items, not eight thousand</h3>
+          <p>
+            Of 7,610 open exposures the model marks 8 as Critical and 260 as High. A triage model
+            that marks everything urgent gives a team no signal; eight items is a queue that can
+            actually be cleared this week. 356 open findings are flagged low-confidence — scored
+            without usable severity intelligence — which is a different problem from being
+            low-risk, and is reported separately.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Limits</span>
+      <h2>What I would flag before anyone relies on it</h2>
+      <ul>
+        <li>
+          Northstar Public Services Agency is fictional. Vulnerability and intrusion data are
+          real and public; asset inventory, exposure mapping and remediation records are
+          simulated, and every table carries that label.
+        </li>
+        <li>
+          The 1% prevalence figure is an assumption about production traffic, not a measurement
+          of it. The correction is shown as a function of prevalence so a team can substitute
+          their own.
+        </li>
+        <li>
+          Train/test leakage in the benchmark dataset was quantified rather than ignored;
+          performance is also reported with memorisable rows removed.
+        </li>
+        <li>
+          The 161-test suite is not decoration — it caught two real defects before they reached
+          a deliverable: a silent join bug and a boundary-classification error, both of which
+          would have produced confident, wrong numbers rather than an error.
+        </li>
+      </ul>
+      <pre class="cmd">python src/run_all.py     <span class="c"># ingest, model, build warehouse, report, test</span>
+pytest tests -q           <span class="c"># 161 tests</span>
+streamlit run app.py      <span class="c"># 8-page dashboard</span></pre>
+    </div>
+
+    <div class="pagenav">
+      <a href="#/routing"><span>Previous</span><span>Complaint routing &amp; operational capacity</span></a>
+      <a class="next" href="#/"><span>Back to</span><span>All work</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>Ziyao Xiao</span>
+      <span><a href="mailto:xiaoziyao14@gmail.com">xiaoziyao14@gmail.com</a></span>
+      <span data-cfg="linkedin-foot"></span>
+    </div>
+    <p style="margin-top:1rem; max-width:var(--measure)">
+      All projects use public data. Company scenarios described as fictional are fictional, and
+      independent analyses of real public companies represent my own work, not those companies'
+      plans or expectations.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   SITE CONFIG — edit these four lines and the site updates.
+   Set a value to null to show a "to be added" placeholder.
+   ============================================================ */
+const CONFIG = {
+  linkedin: "https://www.linkedin.com/in/ziyao-david-xiao-36487a335",
+  location: "Whitestone, NY · authorised to work in the US"
+};
+
+(function applyConfig() {
+  const link = (url, label) =>
+    url ? `<a href="${url}" rel="noopener">${label}</a>`
+        : `<span class="tbd" title="Add this in the CONFIG block at the bottom of index.html">to be added</span>`;
+
+  const set = (key, html) =>
+    document.querySelectorAll(`[data-cfg="${key}"]`).forEach(el => { el.innerHTML = html; });
+
+  set('linkedin', link(CONFIG.linkedin, CONFIG.linkedin ? CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, '') : ''));
+  set('location', CONFIG.location
+    ? CONFIG.location
+    : '<span class="tbd" title="Add this in the CONFIG block at the bottom of index.html">to be added</span>');
+  set('linkedin-foot', CONFIG.linkedin ? link(CONFIG.linkedin, 'LinkedIn') : '');
+})();
+
+/* ============================================================
+   ROUTER — hash based, so the whole site is one portable file
+   ============================================================ */
+const ROUTES = {
+  '/':        'v-home',
+  '/meme':    'v-meme',
+  '/zoom':    'v-zoom',
+  '/pricing': 'v-pricing',
+  '/credit':  'v-credit',
+  '/routing': 'v-routing',
+  '/cyber':   'v-cyber'
+};
+
+function route() {
+  const raw = location.hash.replace(/^#/, '') || '/';
+  const [path, anchor] = raw.split('#');
+  const id = ROUTES[path] || ROUTES['/'];
+
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+
+  const view = document.getElementById(id);
+  document.title = view.dataset.title || 'Ziyao Xiao';
+
+  // "Work" owns every project page and the top of home; the in-page
+  // anchors own themselves.
+  document.querySelectorAll('.masthead nav a').forEach(a => {
+    const key = a.dataset.nav;
+    const active = anchor ? key === anchor : key === '/';
+    if (active) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+
+  if (anchor) {
+    const target = document.getElementById(anchor);
+    if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  }
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', route);
+route();
+
+/* ============================================================
+   THEME — three states: system (default), light, dark
+   ============================================================ */
+const themeBtn = document.getElementById('themeBtn');
+const saved = localStorage.getItem('theme');
+if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+
+function labelTheme() {
+  const t = document.documentElement.getAttribute('data-theme');
+  themeBtn.textContent = t === 'dark' ? 'Dark' : t === 'light' ? 'Light' : 'System';
+}
+labelTheme();
+
+themeBtn.addEventListener('click', () => {
+  const t = document.documentElement.getAttribute('data-theme');
+  const next = t === 'light' ? 'dark' : t === 'dark' ? null : 'light';
+  if (next) { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); }
+  else      { document.documentElement.removeAttribute('data-theme'); localStorage.removeItem('theme'); }
+  labelTheme();
+});
+
+/* ============================================================
+   CHART TOOLTIPS — any [data-tip] inside a chart, hover or focus
+   ============================================================ */
+const tip = document.getElementById('tip');
+
+function showTip(el, x, y) {
+  tip.textContent = el.getAttribute('data-tip');
+  tip.dataset.on = '1';
+  const pad = 12;
+  tip.style.left = Math.min(Math.max(x, 110), window.innerWidth - 110) + 'px';
+  tip.style.top  = Math.max(y - pad, 60) + 'px';
+}
+function hideTip() { tip.dataset.on = '0'; }
+
+document.addEventListener('pointerover', e => {
+  const el = e.target.closest('[data-tip]');
+  if (el) showTip(el, e.clientX, e.clientY);
+});
+document.addEventListener('pointermove', e => {
+  const el = e.target.closest('[data-tip]');
+  if (el) showTip(el, e.clientX, e.clientY);
+});
+document.addEventListener('pointerout', e => {
+  if (e.target.closest('[data-tip]')) hideTip();
+});
+document.addEventListener('focusin', e => {
+  const el = e.target.closest('[data-tip]');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  showTip(el, r.left + r.width / 2, r.top);
+});
+document.addEventListener('focusout', e => {
+  if (e.target.closest('[data-tip]')) hideTip();
+});
+window.addEventListener('scroll', hideTip, { passive: true });
+</script>

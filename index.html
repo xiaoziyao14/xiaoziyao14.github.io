@@ -475,9 +475,9 @@ figure.chart figcaption { font-size: var(--fs-sm); color: var(--muted); margin-t
       <p class="eyebrow">Financial Planning &amp; Analysis · Business Analysis</p>
       <h1>I build the forecast, then score it against what actually happened.</h1>
       <p class="lede">
-        Six end-to-end analyses of real financial and operational data — budgeting and
-        reforecasting, margin and pricing, credit loss, service routing and risk
-        prioritisation — including a six-week client engagement I led. Every figure on this
+        Eight end-to-end analyses of real financial and operational data — budgeting and reforecasting, real estate underwriting, margin and pricing, credit loss,
+        trade settlement, service routing and risk prioritisation — including a six-week client
+        engagement I led. Every figure on this
         site was produced by code that ran against the source data, and every method was
         chosen under an information cutoff enforced in code.
       </p>
@@ -603,6 +603,26 @@ figure.chart figcaption { font-size: var(--fs-sm); color: var(--muted); margin-t
           </div>
         </a>
 
+        <a class="entry" href="#/cre">
+          <div class="entry-main">
+            <div class="entry-title">Agency multifamily loan underwriting</div>
+            <div class="entry-desc">
+              A full underwriting model for a 250-unit Atlanta community — NOI build, DSCR and
+              LTV loan sizing on a published agency term sheet, ten-year hold and a
+              seven-scenario stress test — benchmarked against 19,012 real agency loans.
+            </div>
+            <div class="entry-tags">
+              <span class="tag">FHFA PUDB</span><span class="tag">SEC 10-K</span>
+              <span class="tag">DSCR sizing</span><span class="tag">IRR &amp; stress testing</span>
+              <span class="tag">Python</span>
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="fig">63.2%</div>
+            <div class="cap">DSCR-sized leverage, against a 63.4% median across 5,525 real 2024 agency loans</div>
+          </div>
+        </a>
+
         <a class="entry" href="#/pricing">
           <div class="entry-main">
             <div class="entry-title">Product portfolio &amp; pricing diagnostic</div>
@@ -637,6 +657,26 @@ figure.chart figcaption { font-size: var(--fs-sm); color: var(--muted); margin-t
           <div class="entry-figure">
             <div class="fig">$14.4M</div>
             <div class="cap">Losses avoided at a 90% approval cutoff, on $2.08bn held out</div>
+          </div>
+        </a>
+
+        <a class="entry" href="#/settlement">
+          <div class="entry-main">
+            <div class="entry-title">Trade settlement &amp; reconciliation platform</div>
+            <div class="entry-desc">
+              A custodian-style post-trade platform running 15,000 trades through matching,
+              exception management, escalation and T+1 reconciliation — then measuring how well
+              each of its own controls actually performs.
+            </div>
+            <div class="entry-tags">
+              <span class="tag">$3.55bn notional</span><span class="tag">T+1 settlement</span>
+              <span class="tag">Exception management</span><span class="tag">SQL</span>
+              <span class="tag">30 audit checks</span>
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="fig">$29.1m</div>
+            <div class="cap">Open settlement exposure surfaced for review, ledger tied to zero</div>
           </div>
         </a>
 
@@ -1283,6 +1323,179 @@ python3 run_all.py</pre>
 
     <div class="pagenav">
       <a href="#/meme"><span>Previous</span><span>Predicting meme episodes five days out</span></a>
+      <a class="next" href="#/cre"><span>Next</span><span>Agency multifamily loan underwriting</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROJECT — CRE UNDERWRITING
+     ========================================================== -->
+<section class="view" id="v-cre" data-title="Agency Multifamily Underwriting — Ziyao (David) Xiao">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="crumb" href="#/">&larr; All work</a>
+      <p class="eyebrow" style="margin-top:1.5rem">Real estate finance &middot; debt underwriting</p>
+      <h1>Sizing an agency multifamily loan, and checking it against the market</h1>
+      <p class="lede">
+        A full underwriting model for a 250-unit Atlanta community &mdash; NOI build, agency loan
+        sizing under DSCR and LTV constraints, a ten-year hold and a seven-scenario stress
+        test &mdash; benchmarked against 19,012 real agency loans.
+      </p>
+      <dl class="factsheet">
+        <div class="fact"><dt>Benchmark</dt><dd>FHFA PUDB 2022&ndash;2024 &middot; 19,012 loans</dd></div>
+        <div class="fact"><dt>Operating data</dt><dd>MAA FY2025 10-K, Atlanta portfolio</dd></div>
+        <div class="fact"><dt>Credit terms</dt><dd>Freddie Optigo fixed-rate term sheet</dd></div>
+        <div class="fact"><dt>Subject</dt><dd>250 units &middot; $57.8M value &middot; $36.5M loan</dd></div>
+        <div class="fact"><dt>Sizing</dt><dd>DSCR-constrained at 1.25x &middot; 63.2% LTV</dd></div>
+        <div class="fact"><dt>Stack</dt><dd>Python &middot; single JSON source of record</dd></div>
+      </dl>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">The question</span>
+      <h2>Would a real agency lender have sized it this way?</h2>
+      <p>
+        Any spreadsheet can produce a loan amount. The question that makes the number worth
+        anything is whether it matches what the market actually did. So the model is built
+        forward from disclosed operating data and published credit terms, and then checked
+        backward against the loans the agencies genuinely bought.
+      </p>
+      <p>
+        Every input is sourced or flagged. Rent, occupancy, other income and the operating
+        expense ratio come from MAA&rsquo;s FY2025 10-K &mdash; a public REIT with 11,434 Atlanta
+        units. DSCR floor, maximum LTV and amortisation come from the Freddie Mac Optigo term
+        sheet. The note rate is the median across 1,478 real 2024 agency loans of comparable
+        term. Where no public figure exists &mdash; the $250/unit replacement reserve, the 50 bp
+        exit cap premium &mdash; the input is labelled an assumption rather than dressed as data.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Result</span>
+      <h2>The model independently landed on the market&rsquo;s own leverage</h2>
+
+      <div class="pull">
+        <span class="eyebrow">The check that makes the model credible</span>
+        <p>
+          Sizing the loan purely from the 1.25x DSCR constraint gives <strong>63.2% LTV</strong>.
+          The median LTV across the 5,525 agency loans actually acquired in 2024 is
+          <strong>63.4%</strong>. Nothing was tuned to hit that &mdash; leverage is an output of
+          the debt-service constraint, and it reproduced the real population to a quarter of a
+          percentage point.
+        </p>
+      </div>
+
+      <p>
+        DSCR binds well before LTV does. At 1.25x coverage the loan sizes to $36.5M, while the
+        80% LTV ceiling would have allowed $46.3M &mdash; a $9.7M gap. That is the practical
+        content of an agency term sheet: on stabilised assets at current rates, coverage sets
+        proceeds and the LTV cap is rarely the operative limit.
+      </p>
+
+      <figure class="chart">
+        <div class="chart-title">Levered IRR under stress</div>
+        <div class="chart-sub">Ten-year hold. Rate shocks re-size the loan at pricing; income and exit shocks are applied post-close to the base loan.</div>
+        <div class="svg-hold">
+          <svg viewBox="0 0 640 240" role="img" aria-label="Levered IRR by scenario. Base case 8.95 percent. Note rate plus 100 bps 7.55 percent. Note rate plus 200 bps 6.60 percent. EGI minus 5 percent 7.39 percent. EGI minus 10 percent 5.70 percent. Exit cap plus 50 bps 7.62 percent. Exit cap plus 100 bps 6.34 percent.">
+            <g class="g-grid">
+              <line x1="302" y1="18" x2="302" y2="204"/><line x1="377" y1="18" x2="377" y2="204"/>
+              <line x1="451" y1="18" x2="451" y2="204"/><line x1="526" y1="18" x2="526" y2="204"/>
+              <line x1="600" y1="18" x2="600" y2="204"/>
+            </g>
+            <line class="g-axis" x1="228" y1="18" x2="228" y2="204"/>
+
+            <text class="g-cat" x="218" y="37" text-anchor="end">Base case</text>
+            <path class="g-mark" d="M228 24 H557 Q561 24 561 28 V38 Q561 42 557 42 H228 Z" fill="var(--accent)" tabindex="0" data-tip="Base case &mdash; loan $36.52M, DSCR 1.25x, levered IRR 8.95%, unlevered 7.09%"/>
+            <text class="g-value em" x="569" y="37">8.95%</text>
+
+            <text class="g-cat" x="218" y="63" text-anchor="end">Note rate +100 bps</text>
+            <path class="g-mark" d="M228 50 H505 Q509 50 509 54 V64 Q509 68 505 68 H228 Z" fill="var(--accent)" tabindex="0" data-tip="Note rate +100 bps &mdash; loan re-sizes to $32.85M holding DSCR at 1.25x, levered IRR 7.55%"/>
+            <text class="g-value" x="517" y="63">7.55%</text>
+
+            <text class="g-cat" x="218" y="89" text-anchor="end">Note rate +200 bps</text>
+            <path class="g-mark" d="M228 76 H470 Q474 76 474 80 V90 Q474 94 470 94 H228 Z" fill="var(--accent)" tabindex="0" data-tip="Note rate +200 bps &mdash; loan re-sizes to $29.73M, levered IRR 6.60%"/>
+            <text class="g-value" x="482" y="89">6.60%</text>
+
+            <text class="g-cat" x="218" y="115" text-anchor="end">EGI &minus;5%</text>
+            <path class="g-mark" d="M228 102 H499 Q503 102 503 106 V116 Q503 120 499 120 H228 Z" fill="var(--accent)" tabindex="0" data-tip="EGI &minus;5% &mdash; DSCR falls to 1.186x on the base loan, levered IRR 7.39%"/>
+            <text class="g-value" x="511" y="115">7.39%</text>
+
+            <text class="g-cat" x="218" y="141" text-anchor="end">EGI &minus;10%</text>
+            <path class="g-mark" d="M228 128 H436 Q440 128 440 132 V142 Q440 146 436 146 H228 Z" fill="var(--accent)" tabindex="0" data-tip="EGI &minus;10% &mdash; DSCR falls to 1.123x, levered IRR 5.70%, below the unlevered base"/>
+            <text class="g-value" x="448" y="141">5.70%</text>
+
+            <text class="g-cat" x="218" y="167" text-anchor="end">Exit cap +50 bps</text>
+            <path class="g-mark" d="M228 154 H508 Q512 154 512 158 V168 Q512 172 508 172 H228 Z" fill="var(--accent)" tabindex="0" data-tip="Exit cap +50 bps &mdash; terminal value falls, levered IRR 7.62%"/>
+            <text class="g-value" x="520" y="167">7.62%</text>
+
+            <text class="g-cat" x="218" y="193" text-anchor="end">Exit cap +100 bps</text>
+            <path class="g-mark" d="M228 180 H460 Q464 180 464 184 V194 Q464 198 460 198 H228 Z" fill="var(--accent)" tabindex="0" data-tip="Exit cap +100 bps &mdash; levered IRR 6.34%"/>
+            <text class="g-value" x="472" y="193">6.34%</text>
+
+            <g class="g-label" text-anchor="middle">
+              <text x="228" y="222">0</text><text x="302" y="222">2%</text><text x="377" y="222">4%</text>
+              <text x="451" y="222">6%</text><text x="526" y="222">8%</text><text x="600" y="222">10%</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          Levered IRR holds above the 7.09% unlevered base through a 100 bp rate shock and a
+          50 bp exit-cap widening. Beyond that, leverage stops adding: at EGI &minus;10% the
+          levered return falls to 5.70% against 5.67% unlevered, so the debt is no longer
+          earning its cost.
+        </figcaption>
+      </figure>
+
+      <div class="findings" style="margin-top:2.5rem">
+        <div class="finding">
+          <h3>Coverage, not value, is what the deal is sensitive to</h3>
+          <p>
+            A 10% shortfall in effective gross income takes DSCR from 1.25x to 1.123x &mdash; still
+            servicing, but through the covenant cushion. Rate shocks behave differently: they
+            re-size the loan at pricing rather than eroding coverage, so a 200 bp move cuts
+            proceeds by $6.8M and leaves DSCR at 1.25x by construction. Those are two different
+            risks and the model keeps them separate.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>Every figure traces to one file</h3>
+          <p>
+            <code>output/results.json</code> is the single source of record; the memo, the
+            summary and the assumptions table all read from it through one formatter. A
+            consistency gate does a token-level comparison across all three documents before
+            the run is allowed to finish, so a changed assumption cannot leave a stale number
+            behind in a deliverable.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Scope</span>
+      <h2>What I would flag before anyone relies on it</h2>
+      <ul>
+        <li>
+          The subject property is representative, not real. Its operating profile is built from
+          a public REIT&rsquo;s disclosed Atlanta portfolio, so it describes an institutional-quality
+          asset in that market rather than any specific building.
+        </li>
+        <li>
+          PUDB carries no DSCR field, so the leverage benchmark is LTV. Physical occupancy
+          stands in for economic vacancy and collection loss, and effective rent is used as the
+          gross-potential-rent proxy &mdash; both conservative, both flagged in the assumptions table.
+        </li>
+        <li>
+          The 10-year term is a choice, not the market mode: 60-month terms were 39.5% of 2024
+          originations against 26.8% for 120-month. It was chosen as the classic permanent
+          financing execution and is labelled as such.
+        </li>
+      </ul>
+      <pre class="cmd">python run_all.py     <span class="c"># rebuilds results.json and all three documents</span></pre>
+    </div>
+
+    <div class="pagenav">
+      <a href="#/zoom"><span>Previous</span><span>Zoom FY2026 FP&amp;A planning cycle</span></a>
       <a class="next" href="#/pricing"><span>Next</span><span>Product portfolio &amp; pricing diagnostic</span></a>
     </div>
   </div>
@@ -1463,7 +1676,7 @@ python3 run_all.py</pre>
     </div>
 
     <div class="pagenav">
-      <a href="#/zoom"><span>Previous</span><span>Zoom FY2026 FP&amp;A planning cycle</span></a>
+      <a href="#/cre"><span>Previous</span><span>Agency multifamily loan underwriting</span></a>
       <a class="next" href="#/credit"><span>Next</span><span>Consumer credit risk &amp; underwriting policy</span></a>
     </div>
   </div>
@@ -1676,6 +1889,198 @@ python3 src/p05_policy.py        <span class="c"># cutoff simulation + swap sets
 
     <div class="pagenav">
       <a href="#/pricing"><span>Previous</span><span>Product portfolio &amp; pricing diagnostic</span></a>
+      <a class="next" href="#/settlement"><span>Next</span><span>Trade settlement &amp; reconciliation platform</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROJECT — TRADE SETTLEMENT & RECONCILIATION
+     ========================================================== -->
+<section class="view" id="v-settlement" data-title="Trade Settlement &amp; Reconciliation — Ziyao (David) Xiao">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="crumb" href="#/">&larr; All work</a>
+      <p class="eyebrow" style="margin-top:1.5rem">Post-trade operations &middot; controls</p>
+      <h1>Running 15,000 trades through settlement, and auditing the controls that watch them</h1>
+      <p class="lede">
+        A custodian-style post-trade platform &mdash; trade matching, exception management, aging
+        and escalation, cash and securities reconciliation under T+1 &mdash; built to measure how
+        well its own controls actually work.
+      </p>
+      <dl class="factsheet">
+        <div class="fact"><dt>Volume</dt><dd>15,000 trades &middot; $3.55bn &middot; 60 trading days</dd></div>
+        <div class="fact"><dt>Book</dt><dd>50 accounts &middot; 10 brokers &middot; 40 securities</dd></div>
+        <div class="fact"><dt>Settlement</dt><dd>94.97% of 14,059 live trades</dd></div>
+        <div class="fact"><dt>Reconciliation</dt><dd>Ledger ties to $0.00 and 0 shares</dd></div>
+        <div class="fact"><dt>Validation</dt><dd>30 audit checks &middot; 72 regression tests</dd></div>
+        <div class="fact"><dt>Stack</dt><dd>Python, SQL, Streamlit &middot; seeded, reproducible</dd></div>
+      </dl>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">The question</span>
+      <h2>A control that fires is not the same as a control that works</h2>
+      <p>
+        The platform detects 2,976 exceptions across 15,000 trades and settles 94.97% of the
+        live book, tying cash and securities to the trade ledger with zero difference. That is
+        the operational result. The more useful question is the one behind it: of the controls
+        producing those numbers, which are actually earning their place?
+      </p>
+      <p>
+        Answering it required one deliberate design decision. The matching engine is never
+        allowed to read the generator&rsquo;s own answer key &mdash; it detects duplicates from trade
+        attributes alone, and a production view strips every injected field before the engine
+        sees a row. An audit check enforces it. Without that separation the recall figures
+        would be circular, and the single most valuable finding in the project could not have
+        surfaced.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Result</span>
+      <h2>Two controls that look fine in aggregate and fail in opposite directions</h2>
+
+      <figure class="chart">
+        <div class="chart-title">Precision and recall by exception type</div>
+        <div class="chart-sub">Against injected ground truth in synthetic data. A long connector means the control is strong on one measure and weak on the other.</div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>Precision &mdash; alerts that were real</span>
+          <span><i style="background:var(--adverse)"></i>Recall &mdash; real breaks caught</span>
+        </div>
+        <div class="svg-hold">
+          <svg viewBox="0 0 640 262" role="img" aria-label="Precision and recall by exception type. Missing confirmation 99.5 and 91.1 percent. Duplicate 44.5 precision and 100 recall. Quantity mismatch 98.8 and 95.9. Price mismatch 89.4 and 96.9. Insufficient securities 99.3 and 93.9. Insufficient cash 98.3 and 95.8. Wrong account 100 precision and 37.3 recall.">
+            <g class="g-grid">
+              <line x1="305" y1="16" x2="305" y2="232"/><line x1="390" y1="16" x2="390" y2="232"/>
+              <line x1="475" y1="16" x2="475" y2="232"/><line x1="560" y1="16" x2="560" y2="232"/>
+            </g>
+            <line class="g-axis" x1="220" y1="16" x2="220" y2="232"/>
+
+            <text class="g-cat" x="210" y="34" text-anchor="end">Missing confirmation</text>
+            <line x1="529.7" y1="30" x2="558.3" y2="30" stroke="var(--rule-strong)" stroke-width="2"/>
+            <circle class="g-mark" cx="558.3" cy="30" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Missing confirmation &mdash; 615 cases, precision 99.5%, recall 91.1%"/>
+            <circle class="g-mark" cx="529.7" cy="30" r="5" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Missing confirmation &mdash; recall 91.1%"/>
+
+            <text class="g-cat" x="210" y="64" text-anchor="end">Duplicate</text>
+            <line x1="371.3" y1="60" x2="560" y2="60" stroke="var(--rule-strong)" stroke-width="2"/>
+            <circle class="g-mark" cx="371.3" cy="60" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Duplicate &mdash; 444 real cases, 998 alerts, precision 44.5%, recall 100%"/>
+            <circle class="g-mark" cx="560" cy="60" r="5" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Duplicate &mdash; recall 100%"/>
+            <text class="g-value em" x="363" y="64" text-anchor="end" fill="var(--adverse)">44.5%</text>
+
+            <text class="g-cat" x="210" y="94" text-anchor="end">Quantity mismatch</text>
+            <line x1="546.1" y1="90" x2="555.9" y2="90" stroke="var(--rule-strong)" stroke-width="2"/>
+            <circle class="g-mark" cx="555.9" cy="90" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Quantity mismatch &mdash; 439 cases, precision 98.8%, recall 95.9%"/>
+            <circle class="g-mark" cx="546.1" cy="90" r="5" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Quantity mismatch &mdash; recall 95.9%"/>
+
+            <text class="g-cat" x="210" y="124" text-anchor="end">Price mismatch</text>
+            <line x1="524" y1="120" x2="549.5" y2="120" stroke="var(--rule-strong)" stroke-width="2"/>
+            <circle class="g-mark" cx="524" cy="120" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Price mismatch &mdash; 391 cases, precision 89.4%, recall 96.9%"/>
+            <circle class="g-mark" cx="549.5" cy="120" r="5" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Price mismatch &mdash; recall 96.9%"/>
+
+            <text class="g-cat" x="210" y="154" text-anchor="end">Insufficient securities</text>
+            <line x1="539.3" y1="150" x2="557.6" y2="150" stroke="var(--rule-strong)" stroke-width="2"/>
+            <circle class="g-mark" cx="557.6" cy="150" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Insufficient securities &mdash; 293 cases, precision 99.3%, recall 93.9%"/>
+            <circle class="g-mark" cx="539.3" cy="150" r="5" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Insufficient securities &mdash; recall 93.9%"/>
+
+            <text class="g-cat" x="210" y="184" text-anchor="end">Insufficient cash</text>
+            <line x1="545.7" y1="180" x2="554.2" y2="180" stroke="var(--rule-strong)" stroke-width="2"/>
+            <circle class="g-mark" cx="554.2" cy="180" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Insufficient cash &mdash; 238 cases, precision 98.3%, recall 95.8%"/>
+            <circle class="g-mark" cx="545.7" cy="180" r="5" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Insufficient cash &mdash; recall 95.8%"/>
+
+            <text class="g-cat" x="210" y="214" text-anchor="end">Wrong account</text>
+            <line x1="346.8" y1="210" x2="560" y2="210" stroke="var(--rule-strong)" stroke-width="2"/>
+            <circle class="g-mark" cx="560" cy="210" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Wrong account &mdash; 150 cases, precision 100%, recall 37.3%"/>
+            <circle class="g-mark" cx="346.8" cy="210" r="5" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Wrong account &mdash; recall 37.3%: mis-bookings to an account the broker is already authorised for leave no trace"/>
+            <text class="g-value em" x="339" y="214" text-anchor="end" fill="var(--adverse)">37.3%</text>
+
+            <g class="g-label" text-anchor="middle">
+              <text x="220" y="252">0</text><text x="305" y="252">25%</text><text x="390" y="252">50%</text>
+              <text x="475" y="252">75%</text><text x="560" y="252">100%</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          Five of the seven controls sit tight against the right-hand edge. The two that do not
+          are the findings: duplicate detection catches everything and is right less than half
+          the time; the wrong-account control is never wrong and sees barely a third of what
+          it should.
+        </figcaption>
+      </figure>
+
+      <div class="findings" style="margin-top:2.5rem">
+        <div class="finding">
+          <h3>Duplicate alerts were closing other people&rsquo;s breaks</h3>
+          <p>
+            998 alerts for 444 real duplicate bookings &mdash; a parent order worked in two equal
+            clips looks exactly like a double booking in the fields captured. The second-order
+            effect is what matters operationally: because duplicate sits highest in the
+            precedence order, <strong>69 trades whose real defect was something else were
+            reported as duplicates</strong>. An analyst confirms the pair is legitimate, closes
+            the item, and the genuine problem closes with it.
+          </p>
+          <p>
+            A tolerance sweep showed exact price matching would lift precision to 82.1% at no
+            cost in recall &mdash; but 97 false positives survive even then. The fix is capturing
+            the broker execution reference, not tuning a threshold, and the recommendation says
+            so. The production rule was deliberately left at the specified tolerance so every
+            figure describes the rule as designed rather than a rule tuned against the answer.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>A control at 100% precision that misses half of what it targets</h3>
+          <p>
+            The broker/account authorisation matrix never raised a false alarm and caught 37.3%
+            of mis-booked trades. 52% were invisible to it by construction: a trade mis-booked
+            to an account the broker is already authorised for leaves no trace in an
+            authorisation check. Closing that gap needs a second, independent control &mdash;
+            reconciling against the client mandate&rsquo;s expected accounts &mdash; not a better threshold.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>The audit layer caught three real defects the code review missed</h3>
+          <p>
+            Settlements were double-counted when a break was fixed after its contractual date,
+            surfacing as 14,866 settlements against 14,059 live trades. Forward-dated delivery
+            legs were being booked as reconciliation breaks, overstating unbalanced cash at
+            5.76% against a true 2.64%. And one escalation rule sat above the maximum value in
+            the book, so it could never fire &mdash; the $5M account-exposure limit, against a
+            largest single-account exposure of $4.65M. It was recalibrated to $2.5M against the
+            measured distribution, with the reasoning recorded rather than the number quietly
+            changed.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Scope</span>
+      <h2>What I would flag before anyone relies on it</h2>
+      <ul>
+        <li>
+          The book is synthetic and seeded. The 95.12% classification accuracy measures
+          agreement between a rule engine and a known set of injected defects &mdash; a test of
+          internal consistency against a specified rule set, not evidence of real-world
+          settlement accuracy.
+        </li>
+        <li>
+          Four of the seven break types test exactly the field the generator perturbed, so they
+          are near-ceiling by construction. The two figures worth quoting are the ones that are
+          not: 44.5% and 37.3%.
+        </li>
+        <li>
+          Realism was built into the data on purpose so validation would mean something &mdash;
+          benign price noise on 7.8% of clean trades, and 4.4% of trades being a second
+          legitimate clip of the same parent order. Without those the engine would score
+          perfectly and prove nothing.
+        </li>
+      </ul>
+      <pre class="cmd">python run_all.py          <span class="c"># ~10s, seed 20260731, fully reproducible</span>
+pytest -q                  <span class="c"># 72 boundary-case regression tests</span>
+streamlit run ops_dashboard/app.py</pre>
+    </div>
+
+    <div class="pagenav">
+      <a href="#/credit"><span>Previous</span><span>Consumer credit risk &amp; underwriting policy</span></a>
       <a class="next" href="#/routing"><span>Next</span><span>Complaint routing &amp; operational capacity</span></a>
     </div>
   </div>
@@ -1862,7 +2267,7 @@ streamlit run dashboard/app.py</pre>
     </div>
 
     <div class="pagenav">
-      <a href="#/credit"><span>Previous</span><span>Consumer credit risk &amp; underwriting policy</span></a>
+      <a href="#/settlement"><span>Previous</span><span>Trade settlement &amp; reconciliation platform</span></a>
       <a class="next" href="#/cyber"><span>Next</span><span>Vulnerability &amp; detection risk prioritisation</span></a>
     </div>
   </div>
@@ -2105,9 +2510,11 @@ const CONFIG = {
 const ROUTES = {
   '/':        'v-home',
   '/meme':    'v-meme',
-  '/zoom':    'v-zoom',
+  '/zoom':       'v-zoom',
+  '/cre':        'v-cre',
   '/pricing': 'v-pricing',
-  '/credit':  'v-credit',
+  '/credit':     'v-credit',
+  '/settlement': 'v-settlement',
   '/routing': 'v-routing',
   '/cyber':   'v-cyber'
 };

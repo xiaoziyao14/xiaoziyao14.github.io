@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xiaoziyao14.github.io/">
 <meta property="og:title" content="Ziyao (David) Xiao — Analyst Workpapers">
-<meta property="og:description" content="Eight end-to-end financial and business analyses: FP&amp;A planning cycles, agency multifamily underwriting, pricing and portfolio optimisation, credit risk, trade settlement and risk prioritisation.">
+<meta property="og:description" content="Ten end-to-end financial and business analyses: FP&amp;A planning cycles, ABS syndicate pricing, options hedging, agency multifamily underwriting, credit risk, trade settlement and risk prioritisation.">
 <meta name="twitter:card" content="summary">
 
 <!-- Inline favicon so the browser tab is never blank and no extra file is
@@ -475,8 +475,9 @@ figure.chart figcaption { font-size: var(--fs-sm); color: var(--muted); margin-t
       <p class="eyebrow">Financial Planning &amp; Analysis · Business Analysis</p>
       <h1>I build the forecast, then score it against what actually happened.</h1>
       <p class="lede">
-        Eight end-to-end analyses of real financial and operational data — budgeting and reforecasting, real estate underwriting, margin and pricing, credit loss,
-        trade settlement, service routing and risk prioritisation — including a six-week client
+        Ten end-to-end analyses of real financial and operational data — budgeting and reforecasting, securitisation, derivatives hedging, real estate
+        underwriting, margin and pricing, credit loss, trade settlement, service routing and
+        risk prioritisation — including a six-week client
         engagement I led. Every figure on this
         site was produced by code that ran against the source data, and every method was
         chosen under an information cutoff enforced in code.
@@ -600,6 +601,46 @@ figure.chart figcaption { font-size: var(--fs-sm); color: var(--muted); margin-t
           <div class="entry-figure">
             <div class="fig">+0.34%</div>
             <div class="cap">Mid-year reforecast error on full-year revenue</div>
+          </div>
+        </a>
+
+        <a class="entry" href="#/abs">
+          <div class="entry-main">
+            <div class="entry-title">ABS syndicate pricing &amp; execution</div>
+            <div class="entry-desc">
+              A syndicate desk workflow built from SEC filings — 189 deals parsed into a
+              comparables database, a spread regression across 464 tranches, and a pricing
+              call on a $1bn auto ABS deal sealed with a hash before the print was opened.
+            </div>
+            <div class="entry-tags">
+              <span class="tag">SEC EDGAR</span><span class="tag">424B5 parsing</span>
+              <span class="tag">OLS HC1</span><span class="tag">Point-in-time discipline</span>
+              <span class="tag">79 tests</span>
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="fig">$259bn</div>
+            <div class="cap">903 tranches parsed from 194 prospectuses, every one succeeding</div>
+          </div>
+        </a>
+
+        <a class="entry" href="#/options">
+          <div class="entry-main">
+            <div class="entry-title">Options pricing &amp; delta-hedging engine</div>
+            <div class="entry-desc">
+              Four pricing engines each validated against an independent reference, calibrated
+              on a live option chain, then used to test which rebalancing rule buys the most
+              risk reduction per trade across 273 monthly windows.
+            </div>
+            <div class="entry-tags">
+              <span class="tag">Black-Scholes</span><span class="tag">Monte Carlo</span>
+              <span class="tag">Binomial &amp; LSM</span><span class="tag">Hedging backtest</span>
+              <span class="tag">28 checks</span>
+            </div>
+          </div>
+          <div class="entry-figure">
+            <div class="fig">8.2</div>
+            <div class="cap">Trades per window — beating every-2-days rebalancing on both risk and cost</div>
           </div>
         </a>
 
@@ -1323,6 +1364,362 @@ python3 run_all.py</pre>
 
     <div class="pagenav">
       <a href="#/meme"><span>Previous</span><span>Predicting meme episodes five days out</span></a>
+      <a class="next" href="#/abs"><span>Next</span><span>ABS syndicate pricing &amp; execution</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROJECT — ABS SYNDICATE
+     ========================================================== -->
+<section class="view" id="v-abs" data-title="ABS Syndicate Pricing — Ziyao (David) Xiao">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="crumb" href="#/">&larr; All work</a>
+      <p class="eyebrow" style="margin-top:1.5rem">Debt capital markets &middot; securitisation</p>
+      <h1>Pricing a $1bn auto ABS deal, with the answer sealed until afterwards</h1>
+      <p class="lede">
+        A syndicate desk workflow built from SEC filings: 189 deals and 903 tranches parsed
+        into a comparables database, a spread regression across 464 tranches, and a pricing
+        recommendation for GMCAR 2026-3 cryptographically frozen before the actual print was
+        ever opened.
+      </p>
+      <dl class="factsheet">
+        <div class="fact"><dt>Universe</dt><dd>189 deals &middot; 903 tranches &middot; $259bn</dd></div>
+        <div class="fact"><dt>Source</dt><dd>194 SEC 424B5/424H, all parsed</dd></div>
+        <div class="fact"><dt>Coverage</dt><dd>Jan 2022 &ndash; Aug 2026 &middot; 19 shelf programs</dd></div>
+        <div class="fact"><dt>Target deal</dt><dd>GMCAR 2026-3 &middot; $1.0bn &middot; priced 2026-07-09</dd></div>
+        <div class="fact"><dt>Regression</dt><dd>OLS HC1 &middot; n=464 &middot; R&sup2; 0.78</dd></div>
+        <div class="fact"><dt>Validation</dt><dd>79 pytest &middot; point-in-time gate</dd></div>
+      </dl>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">The question</span>
+      <h2>Where would this deal clear, judged only on what was knowable beforehand?</h2>
+      <p>
+        A pricing call is only worth grading if it was made blind. So the discipline came
+        first: a comparable is admissible only if it was already filed on EDGAR before the
+        target&rsquo;s pricing date, market data stops at T-1, and the recommendation is written to
+        a JSON file and hashed with SHA-256 <em>before</em> the actual print is opened. A test
+        in the suite enforces every one of those rules, so a leak fails the build rather than
+        quietly improving the result.
+      </p>
+      <p>
+        GMCAR 2026-3 was selected on document quality rather than convenience &mdash; a 9-of-9
+        score on completeness of the 424H and 424B5 pair &mdash; with GMCAR 2026-2 held back as a
+        secondary check.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Method</span>
+      <h2>A comparables database built by parsing, not by hand</h2>
+      <p>
+        194 prospectuses were pulled from EDGAR full-text search and parsed to structured
+        tranche records &mdash; all 194 succeeded. That yields 189 deals across prime auto and
+        credit card shelves, 903 tranches, $259bn of issuance and 19 programs. Analytical
+        spread is derived as coupon less the WAL-interpolated Treasury, and labelled derived
+        wherever it appears.
+      </p>
+      <p>
+        Two gaps were handled by documenting the workaround rather than papering over it. SIFMA
+        issuance history sits behind a registration wall, so the supply series was rebuilt from
+        the EDGAR corpus itself. Ford has stopped filing public 424B5s for these shelves, so it
+        is excluded and the exclusion is recorded. Ratings are not disclosed in a 424B5 at all,
+        so structural seniority stands in as a public ratings proxy &mdash; a deviation stated in
+        the methodology rather than hidden in a lookup table.
+      </p>
+
+      <figure class="chart">
+        <div class="chart-title">Spread pickup by subordination class</div>
+        <div class="chart-sub">OLS with HC1 standard errors across 464 tranches, controlling for WAL, supply and rate volatility. Basis points over the senior class.</div>
+        <div class="svg-hold">
+          <svg viewBox="0 0 640 200" role="img" aria-label="Spread pickup by subordination class over senior. Class B plus 33 basis points, class C plus 55, class D plus 105.">
+            <g class="g-grid">
+              <line x1="291" y1="24" x2="291" y2="162"/><line x1="382" y1="24" x2="382" y2="162"/>
+              <line x1="473" y1="24" x2="473" y2="162"/><line x1="564" y1="24" x2="564" y2="162"/>
+            </g>
+            <line class="g-axis" x1="200" y1="24" x2="200" y2="162"/>
+
+            <text class="g-cat" x="190" y="44" text-anchor="end">Senior (A)</text>
+            <text class="g-label" x="208" y="44">reference</text>
+
+            <text class="g-cat" x="190" y="78" text-anchor="end">Class B</text>
+            <path class="g-mark" d="M200 64 H316 Q320 64 320 68 V80 Q320 84 316 84 H200 Z" fill="var(--accent)" tabindex="0" data-tip="Class B &mdash; +33 bp over senior, holding WAL, supply and rate volatility constant"/>
+            <text class="g-value" x="328" y="78">+33 bp</text>
+
+            <text class="g-cat" x="190" y="112" text-anchor="end">Class C</text>
+            <path class="g-mark" d="M200 98 H396 Q400 98 400 102 V114 Q400 118 396 118 H200 Z" fill="var(--accent)" tabindex="0" data-tip="Class C &mdash; +55 bp over senior"/>
+            <text class="g-value" x="408" y="112">+55 bp</text>
+
+            <text class="g-cat" x="190" y="146" text-anchor="end">Class D</text>
+            <path class="g-mark" d="M200 132 H578 Q582 132 582 136 V148 Q582 152 578 152 H200 Z" fill="var(--accent)" tabindex="0" data-tip="Class D &mdash; +105 bp over senior"/>
+            <text class="g-value em" x="590" y="146">+105 bp</text>
+
+            <g class="g-label" text-anchor="middle">
+              <text x="200" y="182">0</text><text x="291" y="182">25</text><text x="382" y="182">50</text>
+              <text x="473" y="182">75</text><text x="564" y="182">100</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          The credit curve is convex &mdash; each step down subordination costs more than the last.
+          Alongside it the model prices term at +7.4 bp per year of WAL, supply at +1.7 bp per
+          $bn, and rate volatility at +5.2 bp per bp/day of 20-day realised move.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Result</span>
+      <h2>The sealed test found a systematic bias in comp-based pricing</h2>
+      <p>
+        Unsealing the recommendation against the actual print produced a mean absolute error of
+        10.3 bp &mdash; and, far more informative than the size, <strong>all five tranches missed
+        in the same direction</strong>. The deal printed tighter than the comparables implied,
+        every time.
+      </p>
+
+      <div class="datatable">
+        <table>
+          <thead>
+            <tr><th scope="col">Tranche</th><th scope="col">Recommended fair mid</th><th scope="col">Actual print</th><th scope="col">Difference</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A-2-A</td><td>31.0 bp</td><td>23.1 bp</td><td>&minus;7.9</td></tr>
+            <tr><td>A-2-B</td><td>35.0 bp</td><td>30.0 bp</td><td>&minus;5.0</td></tr>
+            <tr><td>A-3</td><td>36.7 bp</td><td>23.0 bp</td><td>&minus;13.7</td></tr>
+            <tr><td>A-4</td><td>38.6 bp</td><td>33.5 bp</td><td>&minus;5.1</td></tr>
+            <tr><td>B</td><td>61.9 bp</td><td>47.3 bp</td><td>&minus;14.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="findings" style="margin-top:2rem">
+        <div class="finding">
+          <h3>A one-sided error is a signal, not noise</h3>
+          <p>
+            Five independent tranches erring in the same direction is not dispersion around a
+            correct answer &mdash; it is a bias in the method. Trailing comparables lag in a market
+            that is tightening continuously: even the most recent admissible comp, filed in
+            June, printed 14 bp wider than the July deal did. Any framework anchored on
+            already-filed prints inherits that lag by construction.
+          </p>
+          <p>
+            The practical conclusion is a specification, not an apology: a comp-based fair value
+            needs a momentum overlay calibrated on the tightening trend between the comp window
+            and the pricing date. That is a concrete next build, and it is only visible because
+            the recommendation was frozen before the answer was known.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>The order book is calibrated to the market, and kept separate from the call</h3>
+          <p>
+            Book-building, allocation and execution are simulated separately &mdash; final coverage
+            of 1.34x to 2.87x across tranches, 41 investors in the A-3 book, 113 tickets at 90.3%
+            confirmed. That simulation is deliberately anchored to the actual print plus 3 bp,
+            because its job is to show a realistic book, not to second-guess the frozen
+            recommendation. The two exercises answer different questions and the code keeps them
+            apart.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Scope</span>
+      <h2>What I would flag before anyone relies on it</h2>
+      <ul>
+        <li>
+          One target deal. The systematic direction is consistent across five tranches within
+          it, but a bias measured on a single pricing is an observation, not an estimated effect.
+        </li>
+        <li>
+          The WAL term premium is not stable across regimes &mdash; 10.7 bp per year in 2022&ndash;23
+          against 5.5 in 2024&ndash;26. The pooled coefficient is reported alongside the split rather
+          than instead of it.
+        </li>
+        <li>
+          Order book, allocation and execution are simulated. They demonstrate the workflow and
+          the controls around it; no investor demand data is public, and nothing there is presented
+          as observed.
+        </li>
+      </ul>
+      <pre class="cmd">export SEC_USER_AGENT="Name email"   <span class="c"># SEC fair-access, never hardcoded</span>
+python -m src.run_all
+pytest -q                            <span class="c"># 79 tests, incl. point-in-time gate</span></pre>
+    </div>
+
+    <div class="pagenav">
+      <a href="#/zoom"><span>Previous</span><span>Zoom FY2026 FP&amp;A planning cycle</span></a>
+      <a class="next" href="#/options"><span>Next</span><span>Options pricing &amp; delta-hedging engine</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROJECT — OPTIONS PRICING & HEDGING
+     ========================================================== -->
+<section class="view" id="v-options" data-title="Options Pricing &amp; Delta Hedging — Ziyao (David) Xiao">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="crumb" href="#/">&larr; All work</a>
+      <p class="eyebrow" style="margin-top:1.5rem">Derivatives &middot; quantitative research</p>
+      <h1>How often should a desk actually re-hedge?</h1>
+      <p class="lede">
+        A pricing engine validated three ways, calibrated against a live option chain, then put
+        to work on the question that costs money in practice: over 273 monthly windows of real
+        price paths, which rebalancing rule buys the most risk reduction per trade.
+      </p>
+      <dl class="factsheet">
+        <div class="fact"><dt>Engines</dt><dd>Black-Scholes &middot; Monte Carlo &middot; CRR &middot; LSM</dd></div>
+        <div class="fact"><dt>Backtest</dt><dd>273 windows &middot; 2019&ndash;2026 &middot; SPY, AAPL, TSLA</dd></div>
+        <div class="fact"><dt>Calibration</dt><dd>1,825 contracts &middot; 1,772 IVs solved</dd></div>
+        <div class="fact"><dt>Convergence</dt><dd>MC measured at N<sup>&minus;0.49</sup> over 20 seeds</dd></div>
+        <div class="fact"><dt>Validation</dt><dd>28 / 28 automated checks</dd></div>
+        <div class="fact"><dt>Stack</dt><dd>Python, NumPy &middot; Streamlit dashboard</dd></div>
+      </dl>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Method</span>
+      <h2>Every engine checked against something that can contradict it</h2>
+      <p>
+        A pricer that only agrees with itself proves nothing, so each method is validated
+        against an independent reference. Monte Carlo is scored on measured convergence rate
+        rather than a single-run error: across 20 seeds the standard error falls at
+        N<sup>&minus;0.49</sup>, against the N<sup>&minus;0.5</sup> theory predicts. The binomial
+        tree converges to Black-Scholes within 0.1% by 195 to 355 steps depending on the
+        contract. Least-squares Monte Carlo for American exercise sits 0.11% to 0.43% from a
+        2,000-step tree. 28 automated checks gate the whole thing.
+      </p>
+      <p>
+        Calibration ran against a live chain for SPY, AAPL and TSLA: 1,825 contracts retained
+        after liquidity filtering, 1,772 implied vols solved. The 53 failures are not forced
+        through &mdash; each is attributed to an arbitrage violation, mostly a mid below intrinsic
+        value on a wide quote. SPY&rsquo;s 25-delta risk reversal runs +2.9 to +5.1 vol points, the
+        familiar index skew; TSLA&rsquo;s runs the other way at &minus;1.6.
+      </p>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Result</span>
+      <h2>Trading on delta drift beats trading on the calendar</h2>
+
+      <figure class="chart">
+        <div class="chart-title">Cost of hedging against the risk it removes</div>
+        <div class="chart-sub">273 monthly windows, net of 5 bp per trade. Lower and further left is better: less tracking error for fewer trades.</div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>Threshold rule &mdash; rebalance on delta drift</span>
+          <span><i style="background:var(--adverse)"></i>Calendar rules &mdash; rebalance on a fixed schedule</span>
+        </div>
+        <div class="svg-hold">
+          <svg viewBox="0 0 640 285" role="img" aria-label="Tracking error against mean trades per window. Weekly 7 trades and 2.77 percent. Threshold rule 8.2 trades and 2.21 percent. Every two days 16 trades and 2.25 percent. Daily 31 trades and 2.11 percent.">
+            <g class="g-grid">
+              <line x1="90" y1="230" x2="620" y2="230"/><line x1="90" y1="188" x2="620" y2="188"/>
+              <line x1="90" y1="146" x2="620" y2="146"/><line x1="90" y1="103" x2="620" y2="103"/>
+              <line x1="90" y1="61"  x2="620" y2="61"/>
+            </g>
+            <g class="g-label" text-anchor="end">
+              <text x="80" y="234">2.0%</text><text x="80" y="192">2.2%</text>
+              <text x="80" y="150">2.4%</text><text x="80" y="107">2.6%</text><text x="80" y="65">2.8%</text>
+            </g>
+            <line class="g-axis" x1="90" y1="248" x2="620" y2="248"/>
+
+            <circle class="g-mark" cx="195" cy="67" r="6" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Weekly &mdash; 7.0 trades, tracking error 2.77%, cost 0.093% of spot"/>
+            <text class="g-value" x="209" y="64">Weekly</text>
+
+            <circle class="g-mark" cx="330" cy="177" r="6" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Every 2 days &mdash; 16.0 trades, tracking error 2.25%, cost 0.116% of spot"/>
+            <text class="g-value" x="344" y="174">Every 2 days</text>
+
+            <circle class="g-mark" cx="555" cy="207" r="6" fill="var(--adverse)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Daily &mdash; 31.0 trades, tracking error 2.11%, cost 0.138% of spot"/>
+            <text class="g-value" x="547" y="204" text-anchor="end">Daily</text>
+
+            <circle class="g-mark" cx="213" cy="186" r="7" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Threshold |delta drift| &gt; 0.10 &mdash; 8.2 trades, tracking error 2.21%, cost 0.112% of spot"/>
+            <text class="g-value em" x="203" y="190" text-anchor="end">Threshold rule</text>
+
+            <g>
+              <line x1="222" y1="192" x2="320" y2="180" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text class="g-label" x="232" y="212">lower risk and lower cost</text>
+              <text class="g-label" x="232" y="226">on half the trades</text>
+            </g>
+
+            <g class="g-label" text-anchor="middle">
+              <text x="90" y="266">0</text><text x="240" y="266">10</text>
+              <text x="390" y="266">20</text><text x="540" y="266">30</text>
+            </g>
+            <text class="g-label" x="355" y="281" text-anchor="middle">Mean trades per 30-day window</text>
+          </svg>
+        </div>
+        <figcaption>
+          The threshold rule sits below and to the left of every-2-days &mdash; less tracking error
+          (2.21% against 2.25%) at lower cost (0.112% against 0.116%) using 8.2 trades instead
+          of 16. Trading when delta actually drifts concentrates hedges where gamma is large,
+          which is where they do work.
+        </figcaption>
+      </figure>
+
+      <div class="findings" style="margin-top:2.5rem">
+        <div class="finding">
+          <h3>Discrete hedging risk is real, and cheap to reduce</h3>
+          <p>
+            Moving from weekly to daily rebalancing cuts tracking error by 24%, from 2.77% to
+            2.11% of spot, for 4.5 bp of extra transaction cost per window. At 5 bp per trade
+            that is an easy trade to make.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>The returns diminish sharply, and the last step is the weakest</h3>
+          <p>
+            Weekly to every-2-days buys 0.53 points of tracking error for 2.3 bp. Every-2-days
+            to daily buys only 0.14 points more, for another 2.2 bp. Most of the achievable
+            variance reduction is already captured well before daily &mdash; so at materially
+            higher execution costs, the final step to daily stops paying for itself. That is a
+            desk-level conclusion, not a model artefact.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>Frequency matters most exactly where volatility is highest</h3>
+          <p>
+            Daily against weekly tracking error: TSLA 2.95% versus 4.19%, a 30% reduction;
+            AAPL 1.78% versus 1.99%, 10%; SPY 1.20% versus 1.31%, 9%. A single hedging policy
+            across a mixed book is leaving risk on the table in the volatile names and paying
+            for precision it does not need in the quiet ones.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="eyebrow">Scope</span>
+      <h2>What I would flag before anyone relies on it</h2>
+      <ul>
+        <li>
+          Option chains are a point-in-time snapshot &mdash; there is no historical chain in the
+          data source. The smile numbers describe one session, 2026-08-17 after the close, and
+          are not time-series evidence. The backtest therefore hedges realised-vol-priced
+          hypothetical options, not traded market prices.
+        </li>
+        <li>
+          Constant volatility per window, no jumps, European exercise, a flat 5 bp cost with no
+          bid-ask or market impact, and q=0 deltas on dividend-adjusted prices. The measured
+          smiles are themselves direct evidence the market disagrees with the first assumption;
+          the backtest keeps it anyway so the consequence is measured rather than hidden.
+        </li>
+        <li>
+          One 7.5-year sample of three underlyings. It spans the 2020 crash, the 2022 bear
+          market and strong bull runs, but windows overlap across tickers, so the 273 are not
+          fully independent.
+        </li>
+      </ul>
+      <pre class="cmd">python -m validation.run_all   <span class="c"># 28 checks across all four engines</span>
+python -m hedging.backtest     <span class="c"># 273 windows x 4 rebalancing rules</span>
+streamlit run dashboard/app.py</pre>
+    </div>
+
+    <div class="pagenav">
+      <a href="#/abs"><span>Previous</span><span>ABS syndicate pricing &amp; execution</span></a>
       <a class="next" href="#/cre"><span>Next</span><span>Agency multifamily loan underwriting</span></a>
     </div>
   </div>
@@ -1495,7 +1892,7 @@ python3 run_all.py</pre>
     </div>
 
     <div class="pagenav">
-      <a href="#/zoom"><span>Previous</span><span>Zoom FY2026 FP&amp;A planning cycle</span></a>
+      <a href="#/options"><span>Previous</span><span>Options pricing &amp; delta-hedging engine</span></a>
       <a class="next" href="#/pricing"><span>Next</span><span>Product portfolio &amp; pricing diagnostic</span></a>
     </div>
   </div>
@@ -2511,6 +2908,8 @@ const ROUTES = {
   '/':        'v-home',
   '/meme':    'v-meme',
   '/zoom':       'v-zoom',
+  '/abs':        'v-abs',
+  '/options':    'v-options',
   '/cre':        'v-cre',
   '/pricing': 'v-pricing',
   '/credit':     'v-credit',
